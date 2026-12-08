@@ -2,12 +2,11 @@
 \begin{frame}{Objectives}
     \begin{itemize}
         \item Develop an IoT application based on the technologies used so far
-        \item Implement Client-Server communication between RPI and Virtualized Ubuntu
-        \item RPI establishes communication with the cloud server/gateway
-        \item RPI takes samples from the sensors periodically
-        \item Data collected is sent to the cloud server/gateway
-        \item Cloud server/gateway displays the information collected
-       
+        \item Client-server communication between the RPi (client) and the Ubuntu host PC
+              (server; physical PC or virtual machine)
+        \item The RPi samples the sensors periodically and sends the data to the server
+        \item The server computes statistics and displays them
+        \item Optional: send the data to an IoT platform (ThingsBoard) with MQTT
     \end{itemize}
      \centering
      \includegraphics[width=0.5\textwidth]{trainingmaterials/project2-iot/schemacomplete.jpg}
@@ -20,7 +19,7 @@
     \end{block}
     \begin{block}{Thing}
         An object of the physical world (physical things) or the information world (virtual things), which is capable of being identified and integrated into communication networks.
-        \footnote{ITU-Y.2060}
+        \footnote{Recommendation ITU-T Y.2060 (2012)}
     \end{block}
     \centering
     \includegraphics[width=0.5\textwidth]{trainingmaterials/project2-iot/internet-of-things2.png}
@@ -60,47 +59,54 @@
 \end{frame}
 
 \begin{frame}{Internet of Things: Technologies}
+  \begin{columns}[T]
+  \begin{column}{0.5\textwidth}
   \begin{itemize}
-    \item \textbf{Top Edge/Gateway}
+    \item \textbf{Edge nodes / gateways (OS)}
     \begin{itemize}
-      \item Linux (67\%)
-      \begin{itemize}
-        \item Ubuntu (27\%)
-        \item Raspbian (28\%)
-        \item Debian (28\%)
-      \end{itemize}
+      \item Linux (67\%): Ubuntu (27\%), Raspberry Pi OS (28\%), Debian (28\%)
       \item Windows (26\%)
       \item Android (22\%)
     \end{itemize}
-    \item \textbf{Constrained Devices}
+    \item \textbf{Constrained devices (OS)}
     \begin{itemize}
       \item Linux (45\%)
       \item FreeRTOS (29\%)
-      \item Bare Metal (21\%)
+      \item Bare metal (21\%)
       \item Zephyr (21\%)
-      \item Eclipse Threadx (13\%)
-    \end{itemize}
-    \item \textbf{Constrained Devices}
-    \begin{itemize}
-      \item 68\% ARM
-      \item 28\% ESP32
-      \item 13\% RISC-V
+      \item Eclipse ThreadX (13\%)
     \end{itemize}
   \end{itemize}
-
+  \end{column}
+  \begin{column}{0.48\textwidth}
+  \begin{itemize}
+    \item \textbf{Constrained devices (hardware)}
+    \begin{itemize}
+      \item Arm (68\%)
+      \item ESP32 (28\%)
+      \item RISC-V (13\%)
+    \end{itemize}
+  \end{itemize}
+  \end{column}
+  \end{columns}
+  \vspace{2mm}
+  {\scriptsize Source: Eclipse Foundation, \emph{IoT \& Embedded Developer Survey 2024}.
+   Percentages over the respondents; a system can use more than one technology.}
 \end{frame}
 
-\begin{frame}{Internet of Things: Technologies}
+\begin{frame}{Internet of Things: Technologies II}
     \begin{itemize}
-        \item Programming Languages 
+        \item Programming languages
         \begin{itemize}
-            \item Constrained Devices: C (55\%), C++(36\%), Java (29\%), Python(32\%)
-            \item Gateways/Edge: Java (32\%), Python(39\%), Javascript (15\%), C++ (29\%)
+            \item Constrained devices: C (55\%), C++ (36\%), Python (32\%), Java (29\%)
+            \item Gateways/edge: Python (39\%), Java (32\%), C++ (29\%), JavaScript (15\%)
         \end{itemize}
-        \item Connectivity: Cellular (59\%), Ethernet (45\%), WiFi(46\%), Bluetooth (31\%)
-        \item Cloud Platforms: AWS(45\%), Azure(22\%), Google Cloud Platform (19\%)
+        \item Connectivity: cellular (59\%), Wi-Fi (46\%), Ethernet (45\%), Bluetooth (31\%)
+        \item Cloud platforms: AWS (45\%), Azure (22\%), Google Cloud Platform (19\%)
     \end{itemize}
-    \footnote{Source: Eclipse IOT Survey 2024 Percentage over complete system of applications under survey. Applications may include more than one technology in the system}
+    \vspace{2mm}
+    {\scriptsize Source: Eclipse Foundation, \emph{IoT \& Embedded Developer Survey 2024}.
+     A newer edition (2025) was published in March 2026.}
 \end{frame}
 
 \section{UDP/IP}
@@ -111,93 +117,96 @@
                 \item System connected to the Local Area Network (LAN)
                 \item Members: 
                 \begin{itemize}
-                    \item RPI (Use UDP in Linux)
-                    \item Wifi Router
-                    \item Host Machine with Virtualized Ubuntu (Use UDP in Linux)
+                    \item RPi with your Buildroot system (UDP client)
+                    \item Wi-Fi router or Ethernet switch
+                    \item Ubuntu host PC, physical or virtual machine (UDP server)
                 \end{itemize}
             \end{itemize}
         \end{column}
         \begin{column}{0.5\textwidth}
             \centering
-            \includegraphics[]{trainingmaterials/project2-iot/ip.jpg}
+            \includegraphics[width=\linewidth]{trainingmaterials/project2-iot/ip.jpg}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Server UDP/IP  C/C++} % important using minted you need fragile
-    \begin{columns}
-        \begin{column}{0.35\textwidth}
+\begin{frame}[fragile]{UDP Server in C}
+    \begin{columns}[T]
+        \begin{column}{0.33\textwidth}
             \begin{itemize}
-                \item UDP Server operation
-                    \begin{itemize}
-                        \item Create UDP Socket
-                        \item Bind Socket to server address (Server IP address)
-                        \item Send and receive messages
-                        \item Close Socket
-                    \end{itemize}
-            \end{itemize}  
+                \item UDP server operation:
+                    \begin{enumerate}
+                        \item Create a UDP socket
+                        \item Bind it to the server address (IP and port)
+                        \item Receive and send messages
+                        \item Close the socket
+                    \end{enumerate}
+                \item \texttt{recvfrom()} fills in the address of the client, so the
+                      server can reply to it.
+            \end{itemize}
         \end{column}
         \begin{column}{0.65\textwidth}
             \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{c}
-    int sockfd = socket(int domain, int type, 
-        int protocol);
-    
-    bind(int sockfd, const struct sockaddr *addr, 
-            socklen_t addrlen);
-    
-    sendto(int sockfd, const void *buf, 
-            size_t len, 
-            int flags, 
-            const struct sockaddr *dest_addr, 
-            socklen_t addrlen);
-    
-    revfrom(int sockfd, const void *buf, 
-            size_t len, 
-            int flags, 
-            const struct sockaddr *dest_addr, 
-            socklen_t addrlen);
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
 
-    close(int sockfd);
-    
-             \end{minted}      
-        \end{column}   
+int sockfd = socket(AF_INET, SOCK_DGRAM, 0);
+
+struct sockaddr_in server = {0};
+server.sin_family      = AF_INET;
+server.sin_port        = htons(port);
+server.sin_addr.s_addr = htonl(INADDR_ANY);
+bind(sockfd, (struct sockaddr *)&server,
+     sizeof(server));
+
+struct sockaddr_in client;
+socklen_t len = sizeof(client);
+ssize_t n = recvfrom(sockfd, buf, sizeof(buf), 0,
+                     (struct sockaddr *)&client, &len);
+sendto(sockfd, reply, reply_len, 0,
+       (struct sockaddr *)&client, len);
+
+close(sockfd);
+            \end{minted}
+        \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Client UDP/IP  C/C++} % important using minted you need fragile
-    \begin{columns}
-        \begin{column}{0.35\textwidth}
+\begin{frame}[fragile]{UDP Client in C}
+    \begin{columns}[T]
+        \begin{column}{0.33\textwidth}
             \begin{itemize}
-                \item UDP Client operation
-                    \begin{itemize}
-                        \item Create UDP Socket
-                        \item Send and receive messages
-                        \item Close Socket
-                    \end{itemize}
-            \end{itemize}  
+                \item UDP client operation:
+                    \begin{enumerate}
+                        \item Create a UDP socket
+                        \item Send messages to the server address
+                        \item Receive the replies
+                        \item Close the socket
+                    \end{enumerate}
+                \item The client does not need \texttt{bind()}: the system gives it a free port.
+                \item Do not hard-code the IP and the port: pass them as parameters.
+            \end{itemize}
         \end{column}
         \begin{column}{0.65\textwidth}
             \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{c}
-    int sockfd = socket(int domain, int type, 
-        int protocol);
+int sockfd = socket(AF_INET, SOCK_DGRAM, 0);
 
-    
-    sendto(int sockfd, const void *buf, 
-            size_t len, 
-            int flags, 
-            const struct sockaddr *dest_addr, 
-            socklen_t addrlen);
-    
-    revfrom(int sockfd, const void *buf, 
-            size_t len, 
-            int flags, 
-            const struct sockaddr *dest_addr, 
-            socklen_t addrlen);
+struct sockaddr_in server = {0};
+server.sin_family = AF_INET;
+server.sin_port   = htons(port);
+inet_pton(AF_INET, server_ip, &server.sin_addr);
 
-    close(int sockfd);
-    
-             \end{minted}      
-        \end{column}   
+sendto(sockfd, msg, msg_len, 0,
+       (struct sockaddr *)&server, sizeof(server));
+
+ssize_t n = recvfrom(sockfd, buf, sizeof(buf), 0,
+                     NULL, NULL);
+
+close(sockfd);
+            \end{minted}
+            {\scriptsize Check the return value of every call (\texttt{-1} = error, see \texttt{perror()}).}
+        \end{column}
     \end{columns}
 \end{frame}
 
@@ -206,34 +215,56 @@
     \includegraphics[width=0.65\textwidth]{trainingmaterials/project2-iot/udp-protocol.jpeg}
 \end{frame}
 
-\section{Project III: UDP Communication RPI/Ubuntu}
+\section{Project III: UDP Communication RPi/Ubuntu}
 \begin{frame}{System Minimal Requirements (Phase I: Mandatory)}
     \begin{itemize}
-        \item Maximum grade 8.5 in 10
+        \item Maximum grade 8.5 out of 10
             \begin{itemize}
                 \item Hard-coding parameters is not allowed
                 \item Pay attention to code clarity
             \end{itemize}
-        \item Buildroot Linux Project II
-        \item UDP Client implemented in RPI
-        \item RPI samples data at 1 Sample/s
-        \item RPI sends data to server every 10s
-        \item Server calculates Mean/Max/Min/Std each minute
-        \item Information displayed in server terminal
-         \item Sensors: Accelerometer MPU6050 and TCS34725 (RGB)
+        \item The client runs on your Buildroot system (Project II); the server on the Ubuntu host PC.
+        \item \textbf{Part 1, hello world}: the client sends \texttt{Hello Server}; the server
+              replies \texttt{Hello RPI} (or \texttt{Wrong Message}).
+        \item \textbf{Part 2, sensors}: accelerometer (MPU-6000) and colour sensor (TCS34725).
+            \begin{itemize}
+                \item The RPi samples the sensors at 1 sample/s.
+                \item Every 10 s, the RPi sends the samples of the last 10 s to the server.
+                \item The server prints the data, replies with an acknowledgement and, every 10 s,
+                      calculates and prints the mean, maximum, minimum and standard deviation.
+            \end{itemize}
+        \item Full specification: course documentation, chapter \emph{IoT application with Raspberry Pi}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Design Tips}
+    \begin{itemize}
+        \item \textbf{Message format}: decide it before writing code. Text (for example CSV or
+              JSON) is easy to debug and does not depend on the byte order of each machine.
+              \begin{itemize}
+                  \item Example: \texttt{seq=12;t=1718000000;ax=0.01,0.02,0.98,\ldots;r=120,\ldots}
+              \end{itemize}
+        \item Include a \textbf{sequence number} and a \textbf{timestamp}: UDP can lose, repeat
+              or reorder datagrams, and nobody tells you.
+        \item Keep the sensor code as a module (\texttt{.h} + \texttt{.c}) reused from the previous labs.
+        \item Test the server first with a client on the host PC; then cross-compile the client
+              for the RPi.
+        \item Look at the datagrams with \texttt{tcpdump} or Wireshark when something does not arrive.
     \end{itemize}
 \end{frame}
 
 \begin{frame}[fragile]{System Minimal Requirements (Phase II: Optional)}
     \begin{itemize} 
         \item 1.5 additional mark 
-        \item Remote communications: MQTT Client in RPI (mosquitto client). Use Buildroot software packages
-        \item Information display: Thingsboard (dashboard)
+        \item Remote communications: MQTT client on the RPi (\texttt{mosquitto\_pub}, Buildroot package \texttt{mosquitto})
+        \item Information display: ThingsBoard (dashboard) on the Ubuntu host PC
             \begin{itemize}
-                \item \href {https://thingsboard.io/docs/user-guide/install/ubuntu/}{Thingsboard installation }
-                \item You can use the mosquito client installed with Buildroot
-                \begin{minted}{bash}
-mosquitto_pub -d -q 1 -h “hostip" -p "1883" -t "v1/devices/me/telemetry" -u “xxxxx" -m {“your variable":25}
+                \item \href{https://thingsboard.io/docs/user-guide/install/ubuntu/}{ThingsBoard installation}
+                \item Send the data with the Mosquitto client of your Buildroot system
+                      (\texttt{<token>} is the access token of the device in ThingsBoard):
+                \begin{minted}[fontsize=\footnotesize]{bash}
+mosquitto_pub -d -q 1 -h <host_ip> -p 1883 \
+  -t v1/devices/me/telemetry -u <token> -m '{"temperature":25}'
                 \end{minted}
                 \item \href{https://thingsboard.io/docs/getting-started-guides/helloworld/?connectdevice=mqtt-linux}{MQTT ...more details}
 
@@ -244,10 +275,11 @@ mosquitto_pub -d -q 1 -h “hostip" -p "1883" -t "v1/devices/me/telemetry" -u �
 \section{Project III Deliverables}
 \begin{frame}{Deliverables}
     \begin{itemize}
-        \item Source code (Phase I): Both Client/Server side (Commented)
+        \item Source code of the client and the server (commented), in your repository,
+              marked with a tag
+        \item Buildroot configuration of the system used, in your repository
         \item Optional part (in case you complete it)
-        \item Due date: 19/05/2026 (10:30)
-        \item PowerPoint presentation 
-        \item Oral presentation + Demo Class on 20/06/2026 at 17:30
+        \item Presentation: the LaTeX slides of your repository (\texttt{latex/slides.tex})
+        \item \textcolor{red}{Due date, oral presentation and demo: to be confirmed}
     \end{itemize}
 \end{frame}

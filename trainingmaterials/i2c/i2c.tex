@@ -2,176 +2,245 @@
 \section{I2C Bus Overview}
 \begin{frame}{I2C Bus Overview}
     \begin{itemize}
-        \item Designed by Philips in 1982 (physical level).
-        \item SMBUS created by Intel in 1995; adds timing, protocols, and operation modes to I2C.
-        \item Uses two bidirectional open-drain lines (which need Pull-up's resistors):
+        \item Designed by Philips (now NXP) in 1982 to connect chips on the same board.
+        \item SMBus (Intel, 1995) is a stricter variant used in PCs; it adds timing rules and protocols.
+        \item Two bidirectional open-drain lines, with pull-up resistors:
         \begin{itemize}
             \item Serial Data Line (SDA)
             \item Serial Clock Line (SCL)
         \end{itemize}
-        \item Typical voltages: +5 V or +3.3 V.
-        \item Defines the basic types of messages (using digital signals): \begin{itemize}
-            \item The master writes data to a slave.
-            \item The master reads data from a slave.
+        \item Typical voltages: 5 V or 3.3 V (the Raspberry Pi uses \textbf{3.3 V}).
+        \item Speeds: 100 kHz (standard), 400 kHz (fast), 1 MHz (fast-mode plus), 3.4 MHz (high speed).
+        \item Basic types of messages:
+        \begin{itemize}
+            \item The controller writes data to a target.
+            \item The controller reads data from a target.
             \item Combined messages with at least two reads/writes.
-            \item[\hspace{1em}] \includegraphics[width=0.5\textwidth]{trainingmaterials/i2c/i2cbasic.jpg}
+            \item[\hspace{1em}] \includegraphics[width=0.45\textwidth]{trainingmaterials/i2c/i2cbasic.jpg}
         \end{itemize}
     \end{itemize}
 \end{frame}
 
 \begin{frame}{I2C Overview II}
     \begin{itemize}
-        \item Any given slave will only respond to certain messages, as specified in its product documentation
-        \item In practice, most slaves adopt request/response control models, where one or more bytes following a write command are treated as a command or address.
-        \item Appropriate for peripherals where simplicity and low manufacturing cost are more important than speed.
+        \item Terminology: the current NXP specification says \textbf{controller} and \textbf{target};
+              older documents and datasheets say \emph{master} and \emph{slave}.
+        \item Each target answers only the messages described in its datasheet.
+        \item Most targets use \textbf{registers}: the controller first writes the number of a
+              register, then reads or writes its value.
+        \item Appropriate for peripherals where simplicity and low cost are more important than speed.
         \item Common applications:
         \begin{itemize}
-            \item Reading configuration data from memory sticks (e.g., DDR SDRAM).
-            \item Access to NVRAM chips for user settings.
-            \item Controlling OLED/LCD displays.
-            \item Reading real-time clocks and hardware monitors.
-            \item Turning on/off power supply for system components.
+            \item Sensors (acceleration, colour, temperature, pressure).
+            \item Configuration memories (DDR modules, the ID EEPROM of the Raspberry Pi HATs).
+            \item OLED/LCD displays, real-time clocks, hardware monitors.
+            \item Control of power supplies.
         \end{itemize}
     \end{itemize}
 \end{frame}
 
 \begin{frame}{I2C Protocol}
     \begin{itemize}
-        \item Communications are always started by the master.
+        \item Communications are always started by the controller.
         \item Messages consist of:
         \begin{itemize}
-            \item Start condition: SDA falling edge with SCL high.
-            \item Slave address: 7/10 bits.
-            \item Read/Write bit: Read=1, Write=0.
-            \item Acknowledge (Ack/Nack): Slave acknowledgment.
-            \item Data bytes written by master or slave.
-            \item Stop condition: SDA rising edge on SCL high.
+            \item Start condition: SDA falling edge while SCL is high.
+            \item Target address: 7 bits (or 10 bits).
+            \item Read/Write bit: Read = 1, Write = 0.
+            \item Acknowledge (ACK/NACK): the receiver pulls SDA low to acknowledge each byte.
+            \item Data bytes written by the controller or by the target.
+            \item Stop condition: SDA rising edge while SCL is high.
         \end{itemize}
+        \item A \emph{repeated start} joins a write (register number) and a read (data) in
+              one transaction, without a stop in between.
     \end{itemize}
 \end{frame}
 
 \begin{frame}{I2C Protocol II: Signal messaging}
+        \centering
         \includegraphics[width=0.8\textwidth]{trainingmaterials/i2c/i2c-signals.jpg}
 \end{frame}
 
 \begin{frame}{I2C Protocol III: Logic analyzer}
+        \centering
         \includegraphics[width=0.9\textwidth]{trainingmaterials/i2c/i2c-signal-logic-analyzer.jpg}
 \end{frame}
 
 \section{I2C in Linux}
 \begin{frame}{Using I2C Devices in Linux}
     \begin{itemize}
-        \item Devices represented as files under \texttt{/dev}.
-        \item Examples of devices:
+        \item Devices are represented as files under \texttt{/dev}: terminals, serial lines,
+              SD cards, USB drives, GPIO, \textbf{I2C buses} (\texttt{/dev/i2c-1}, \ldots).
+        \item The bus of the 40-pin header is \texttt{/dev/i2c-1}: SDA on pin 3, SCL on pin 5.
+              The board already has 1.8 k$\Omega$ pull-up resistors.
+        \item Enable the bus:
         \begin{itemize}
-            \item Console/GUI Terminals
-            \item RAM Blocks
-            \item GPIO ports
-            \item Serial line
-            \item SD Card, USB Drives
-            \item I2C interface
+            \item Raspberry Pi OS: \texttt{raspi-config} $\rightarrow$ Interface Options $\rightarrow$ I2C.
+            \item Buildroot: \texttt{dtparam=i2c\_arm=on} in \texttt{config.txt}, the \texttt{i2c-dev}
+                  driver, and the \texttt{i2c-tools} package.
         \end{itemize}
-        \item Enable I2C with \texttt{raspi-config}.
+        \item Check the sensors from the terminal before writing any code:
+        \begin{itemize}
+            \item \texttt{i2cdetect -y 1}: lists the addresses that answer (MPU: \texttt{68}, TCS34725: \texttt{29}).
+            \item \texttt{i2cget -y 1 0x68 0x75}: reads one register (WHO\_AM\_I of the MPU: \texttt{0x68}).
+        \end{itemize}
     \end{itemize}
 \end{frame}
 
-\begin{frame}[fragile]{I2C Program Example}
-    \textbf{Code Snippet:}
-    \begin{minted}[fontsize=\small, bgcolor=blue!5]{c}
-//include files omitted
-//Structs needed for I2C messages
-struct i2c_rdwr_ioctl_data packets;
-struct i2c_msg messages[2]; //Set size depending on number of messages in one transaction
-char write_bytes[w_len];
-char read_bytes[r_len];
+\begin{frame}[fragile]{I2C Program Example: reading one register}
+    \vspace{-2mm}
+    \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{c}
+#include <stdio.h>
+#include <stdint.h>
+#include <fcntl.h>      /* open()  */
+#include <unistd.h>     /* close() */
+#include <sys/ioctl.h>  /* ioctl() */
+#include <linux/i2c.h>
+#include <linux/i2c-dev.h>
 
-int main(){
-    char i2cFile[15];
-    int addr = 0x5d; 
-    sprintf(i2cFile, "/dev/i2c-%d", dev);
-    int fd = open(i2cFile, O_RDWR); 
-    ioctl(fd, I2C_SLAVE, addr);
-    .............
+#define MPU_ADDR  0x68   /* I2C address of the MPU-6000 */
+#define WHO_AM_I  0x75   /* register that contains 0x68  */
+int main(void)
+{
+    int fd = open("/dev/i2c-1", O_RDWR);
+    if (fd < 0) { perror("open /dev/i2c-1"); return 1; }
 
+    uint8_t reg = WHO_AM_I, value = 0;
+    struct i2c_msg msgs[2] = {
+        { .addr = MPU_ADDR, .flags = 0,        .len = 1, .buf = &reg   }, /* write */
+        { .addr = MPU_ADDR, .flags = I2C_M_RD, .len = 1, .buf = &value }, /* read  */
+    };
+    struct i2c_rdwr_ioctl_data packets = { .msgs = msgs, .nmsgs = 2 };
+
+    if (ioctl(fd, I2C_RDWR, &packets) < 0) {
+        perror("I2C_RDWR"); close(fd); return 1;
+    }
+    printf("WHO_AM_I = 0x%02x (expected 0x68)\n", value);
+    close(fd);
+    return 0;
+}
     \end{minted}
-
 \end{frame}
 
-\begin{frame}[fragile]{I2C Program Example}
-    \textbf{Code Snippet:}
-    \begin{minted}[fontsize=\small, bgcolor=blue!5]{c}
-//Prepare message(s)
-
-
-    //Example of Write message
-    messages[0].addr  = addr;
-    messages[0].flags = 0; //means write
-    messages[0].len   = w_len;
-    messages[0].buf   = write_bytes; //Pointer to the data bytes to be written 
-    // Example of Read message
-    messages[1].addr  = addr;
-    messages[1].flags = I2C_M_RD;
-    messages[1].len   = r_len; 
-    messages[1].buf   = read_bytes; //Pointer for reading the data
-    //Build packet list
-    packets.msgs      = messages;
-    packets.nmsgs     = 2;
-
-    \end{minted}
-
+\begin{frame}{I2C Program Example: how it works}
+    \begin{itemize}
+        \item \texttt{open("/dev/i2c-1")} returns a \textbf{file descriptor} for the bus.
+        \item Each \texttt{struct i2c\_msg} is one I2C message: target address, direction
+              (\texttt{0} = write, \texttt{I2C\_M\_RD} = read), length and data buffer.
+        \item \texttt{ioctl(fd, I2C\_RDWR, \&packets)} sends all the messages as \textbf{one
+              transaction}, with a repeated start between them.
+        \item The address goes in each message: no \texttt{ioctl(fd, I2C\_SLAVE, addr)} is needed,
+              and the same file descriptor can talk to several sensors.
+        \item Use \texttt{uint8\_t} for the bytes of the bus, and check the result of every call.
+        \item Alternative: \texttt{ioctl(fd, I2C\_SLAVE, addr)} once, then \texttt{write()} the
+              register and \texttt{read()} the data: two separate transactions.
+        \item Compile it on the Raspberry Pi, or cross-compile it on the host PC (Unit 2).
+    \end{itemize}
 \end{frame}
 
-\begin{frame}[fragile]{I2C Program Example}
-    \textbf{Code Snippet:}
-    \begin{minted}[fontsize=\small, bgcolor=blue!5]{c}
-//Send message(s)
-ioctl(handle->fd, I2C_RDWR, &packets);
-
-//Parse data received in read_bytes
-Value = read_bytes[0] * …
-.
-.
-.
-
-
-//Close file descriptor before exiting program
-close (fd);
-
-    \end{minted}
-
-\end{frame}
-
-\begin{frame}{Linux realted questions}
+\begin{frame}{Linux related questions}
     \begin{itemize}
         \item What is a file descriptor?
         \item Are file descriptors unique for a file?
         \item Can you have multiple file descriptors for a single file? What is the purpose of this?
-    \end{itemize}    
+        \item What is the difference between \texttt{I2C\_RDWR} and \texttt{write()} + \texttt{read()}?
+              Can you see it with a logic analyser?
+    \end{itemize}
 \end{frame}
 
 
-\section{MPU-6050 Overview}
-\begin{frame}{MPU-6050 Features}
+\section{MPU-6000 Accelerometer}
+\begin{frame}{MPU-6000 Features}
+    \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
     \begin{itemize}
-        \item Sensor with I2C interface
+        \item Motion sensor with I2C interface (address \texttt{0x68}, or \texttt{0x69} with AD0 high).
+              The MPU-6050 is the same sensor with I2C only: same registers and program.
         \item \textbf{Accelerometer:}
         \begin{itemize}
             \item Digital-output triple-axis accelerometer.
-            \item Programmable full-scale range: ±2g, ±4g, ±8g, ±16g.
+            \item Programmable full-scale range: $\pm$2g, $\pm$4g, $\pm$8g, $\pm$16g.
             \item Integrated 16-bit ADCs for simultaneous sampling.
         \end{itemize}
         \item \textbf{Gyroscope:}
         \begin{itemize}
             \item Digital-output X-, Y-, and Z-axis angular rate sensors.
-            \item Full-scale range: ±250, ±500, ±1000, ±2000°/sec.
+            \item Full-scale range: $\pm$250, $\pm$500, $\pm$1000, $\pm$2000 $^\circ$/s.
             \item Integrated 16-bit ADCs for simultaneous sampling.
         \end{itemize}
-        \item \includegraphics[width=0.4\textwidth]{trainingmaterials/i2c/mpu6050.jpg}
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{trainingmaterials/i2c/mpu6050.jpg}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{MPU-6000 Block Diagram}
+    \centering
+    \includegraphics[width=0.95\textwidth]{trainingmaterials/i2c/Block-Diagram-of-MPU6050.jpg}
+\end{frame}
+
+\begin{frame}{MPU-6000: Reading the Acceleration}
+    \footnotesize
+    \begin{tabular}{@{}llp{0.52\textwidth}@{}}
+        \textbf{Register} & \textbf{Address} & \textbf{Use} \\ \hline
+        PWR\_MGMT\_1 & \texttt{0x6B} & write \texttt{0x00} to wake the sensor up (it starts in sleep mode) \\
+        ACCEL\_CONFIG & \texttt{0x1C} & full-scale range: \texttt{0x00} = $\pm$2g \ldots{} \texttt{0x18} = $\pm$16g \\
+        ACCEL\_XOUT\_H \ldots & \texttt{0x3B}--\texttt{0x40} & X, Y, Z: 2 bytes each, \textbf{high byte first} \\
+        WHO\_AM\_I & \texttt{0x75} & always \texttt{0x68}: checks the communication \\
+    \end{tabular}
+
+    \vspace{3mm}
+    \small
+    \begin{enumerate}
+        \item Write \texttt{0x00} into PWR\_MGMT\_1, and the range into ACCEL\_CONFIG.
+        \item Write the register \texttt{0x3B} and read 6 bytes in one \texttt{I2C\_RDWR} transaction.
+        \item Join the bytes as a signed 16-bit value: \texttt{int16\_t x = (b[0] << 8) | b[1];}
+        \item Convert to \emph{g}: divide by 16384 for $\pm$2g (8192 for $\pm$4g, 4096 for $\pm$8g, 2048 for $\pm$16g).
+              At rest, the axis that points up measures about $+1$ g.
+    \end{enumerate}
+\end{frame}
+
+\section{TCS34725 Colour Sensor}
+\begin{frame}{TCS34725 Colour Sensor}
+    \begin{itemize}
+        \item RGB and clear light sensor with an I2C interface, address \texttt{0x29}.
+        \item Four photodiodes with filters (red, green, blue, clear) and four 16-bit ADCs.
+        \item IR-blocking filter; programmable integration time and gain.
+        \item \textbf{Command byte}: every access first writes a command byte:
+        \begin{itemize}
+            \item bit 7 = 1 (\texttt{0x80}) + the register address in the low bits;
+            \item \texttt{0xA0} (= \texttt{0x80} + auto-increment) to read several registers in a row.
+            \item Example: register ID (\texttt{0x12}) is read with the command \texttt{0x92}.
+        \end{itemize}
+        \item Same wiring as the MPU: both sensors share SDA, SCL, 3.3 V and GND,
+              each one with its own address.
     \end{itemize}
 \end{frame}
 
-\begin{frame}{MPU6050 Block Diagram}
-    \includegraphics[width=0.95\textwidth]{trainingmaterials/i2c/Block-Diagram-of-MPU6050.jpg}
+\begin{frame}{TCS34725: Basic Registers}
+    \footnotesize
+    \begin{tabular}{@{}llp{0.5\textwidth}@{}}
+        \textbf{Register} & \textbf{Address} & \textbf{Use} \\ \hline
+        ENABLE & \texttt{0x00} & \texttt{0x01} = PON (power on); \texttt{0x03} = PON + AEN (ADCs on) \\
+        ATIME & \texttt{0x01} & integration time = (256 $-$ ATIME) $\times$ 2.4 ms \\
+        CONTROL & \texttt{0x0F} & gain: \texttt{0x00} = 1$\times$, \texttt{0x01} = 4$\times$, \texttt{0x02} = 16$\times$, \texttt{0x03} = 60$\times$ \\
+        ID & \texttt{0x12} & \texttt{0x44} for the TCS34725: checks the communication \\
+        STATUS & \texttt{0x13} & bit 0 (AVALID) = 1 when a new measurement is ready \\
+        CDATAL \ldots{} BDATAH & \texttt{0x14}--\texttt{0x1B} & clear, red, green, blue: 2 bytes each, \textbf{low byte first} \\
+    \end{tabular}
+
+    \vspace{3mm}
+    \small
+    \begin{enumerate}
+        \item Write ENABLE = \texttt{0x01}, wait 3 ms, write ENABLE = \texttt{0x03}; set ATIME and CONTROL.
+        \item Wait for one integration time (or until AVALID = 1).
+        \item Write the command \texttt{0xB4} (\texttt{0xA0} + \texttt{0x14}) and read 8 bytes.
+        \item Join the bytes: \texttt{uint16\_t r = b[2] | (b[3] << 8);}\quad
+              Maximum count = min(65535, (256 $-$ ATIME) $\times$ 1024).
+    \end{enumerate}
 \end{frame}
 
 
@@ -181,23 +250,21 @@ close (fd);
     \begin{itemize}
         \item Read the input parameters.
         \item Display welcome message.
-        \item Open the sensor handler and configure it.
+        \item Open the I2C bus and configure the sensors (MPU-6000 and TCS34725).
     \end{itemize}
     \textbf{System Operation:}
     \begin{itemize}
-        \item Activate the sensor.
+        \item Activate the sensors.
         \item Loop through:
         \begin{itemize}
             \item Sensor data sample.
-            \item Transform data into engineering units.
+            \item Transform data into engineering units (\emph{g}, colour values).
             \item Control sample frequency.
             \item Detect the end condition.
         \end{itemize}
     \end{itemize}
     \textbf{System Closure:}
     \begin{itemize}
-        \item Free allocated resources.
+        \item Free allocated resources (close the file descriptor).
     \end{itemize}
 \end{frame}
-
-

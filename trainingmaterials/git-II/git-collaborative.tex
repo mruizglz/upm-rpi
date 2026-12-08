@@ -29,33 +29,34 @@
     \item A project can have multiple lines of development in parallel.
     \item Common branches:
       \begin{itemize}
-        \item \textbf{Main}: Contains the last stable version.
-        \item \textbf{Devel}: Contains the next candidate for a stable version.
+        \item \texttt{main}: contains the last stable version.
+        \item \texttt{devel}: contains the next candidate for a stable version.
         \item \textbf{Feature branches}: Each task/feature is developed in a separate branch.
       \end{itemize}
   \end{itemize}
   
   \centering
-  \includegraphics[width=0.5\linewidth]{trainingmaterials/git-II/rpi_upm.branches.png }
+  \includegraphics[width=0.5\linewidth]{trainingmaterials/git-II/rpi_upm.branches.png}
 \end{frame}
 
 \begin{frame}{Using Branches}
   \begin{itemize}
-    \item To create a new branch:
+    \item Create a new branch and switch to it:
       \begin{itemize}
-        \item \texttt{git checkout -b <branch\_name>}
+        \item \texttt{git switch -c <branch\_name>} \quad (older form: \texttt{git checkout -b <branch\_name>})
       \end{itemize}
-    \item Remember to specify the branch name when pushing:
+    \item Upload it the first time (\texttt{-u} links the local and the remote branch;
+          after that, \texttt{git push} and \texttt{git pull} are enough):
       \begin{itemize}
-        \item \texttt{git push origin <branch\_name>}
+        \item \texttt{git push -u origin <branch\_name>}
       \end{itemize}
-    \item To switch between branches:
+    \item Switch between branches (commit your changes first):
       \begin{itemize}
-        \item \texttt{git checkout <branch\_name>}
+        \item \texttt{git switch <branch\_name>} \quad (older form: \texttt{git checkout <branch\_name>})
       \end{itemize}
-    \item To list all branches:
+    \item List the branches (\texttt{-a} also shows the remote ones, \texttt{origin/...}):
       \begin{itemize}
-        \item \texttt{git branch}
+        \item \texttt{git branch -a}
       \end{itemize}
   \end{itemize}
 \end{frame}
@@ -86,14 +87,54 @@
 
 \begin{frame}{Merging Branches}
   \begin{itemize}
-    \item When work is finished, merge the changes from your branch into \texttt{devel}.
-    \item Procedure: 
+    \item When the work in your branch is finished and tested, merge it into \texttt{devel}:
         \begin{enumerate}
-            \item Switch to \texttt{devel} branch: \texttt{git checkout devel}
-            \item Update \texttt{devel} branch: \texttt{git pull origin devel}
-            \item Merge your branch into \texttt{devel}: \texttt{git merge <branch\_name>}
+            \item Switch to \texttt{devel}: \texttt{git switch devel}
+            \item Update it: \texttt{git pull}
+            \item Merge your branch: \texttt{git merge <branch\_name>}
+            \item Upload the result: \texttt{git push}
+        \end{enumerate}
+    \item Git combines the changes automatically when they touch different parts of the files.
+    \item If both branches changed the same lines, there is a \textbf{conflict} (next slides).
+    \item On GitHub you can do the same with a \textbf{Pull Request}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Pull Requests on GitHub}
+  \begin{itemize}
+    \item A \textbf{Pull Request (PR)} asks to merge one branch into another, in the web page:
+      \begin{enumerate}
+        \item Push your branch: \texttt{git push -u origin <branch\_name>}.
+        \item On GitHub: \textbf{Pull requests $\rightarrow$ New pull request}, base \texttt{devel},
+              compare \texttt{<branch\_name>}.
+        \item Describe what the change does and how you tested it.
+        \item Somebody reviews the changes and writes comments; you push corrections to the same branch.
+        \item Click \textbf{Merge pull request}. Then, on your PC: \texttt{git switch devel} and \texttt{git pull}.
       \end{enumerate}
-    \item Git will automatically determines how to merge the changes.
+    \item Advantages: the changes are reviewed before they reach \texttt{devel} or \texttt{main},
+          and the discussion stays in the history of the project.
+    \item This is how most companies and open-source projects work.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Working in Pairs with Individual Repositories}
+  \begin{itemize}
+    \item Each student has \textbf{his/her own repository}, also when working in pairs:
+          it shows your own work and it is yours until the end of the course.
+    \item Add your partner as a collaborator of your repository (\textbf{Settings $\rightarrow$ Collaborators}), so that he/she can read it, and
+          add your partner's repository as a second remote:
+  \end{itemize}
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+git remote add partner https://github.com/<partner>/<repo>.git
+git fetch partner                 # download the partner's commits
+git log --oneline partner/devel   # look at them
+git merge partner/devel           # bring them to your branch
+git push                          # upload them to your repository
+\end{minted}
+  \begin{itemize}
+    \item \texttt{origin} is your repository; \texttt{partner} is the other one.
+          Both histories keep the author of every commit.
+    \item You can also review the Pull Requests of your partner.
   \end{itemize}
 \end{frame}
 
@@ -121,13 +162,14 @@
       \begin{enumerate}
         \item Install \texttt{meld}.
         \item Run \texttt{git mergetool}.
-        \item Inspect the files and resolve conflicts by:
+        \item Inspect the files and resolve the conflicts by:
           \begin{itemize}
-            \item Using all local changes.
-            \item Using all remote changes.
-            \item Mixing changes as needed.
+            \item keeping the changes of your branch (\emph{ours}),
+            \item keeping the changes of the other branch (\emph{theirs}),
+            \item or mixing them as needed.
           \end{itemize}
-        \item Save, commit, and push the resolved changes.
+        \item Save, then \texttt{git add} the files, \texttt{git commit} and \texttt{git push}.
+        \item To cancel the merge and go back: \texttt{git merge --abort}.
       \end{enumerate}
   \end{itemize}
   \centering
@@ -136,7 +178,7 @@
 
 \begin{frame}{Handling Conflicts IV}
   \begin{itemize}
-    \item If you are using VSCode, you can use the built-in merge tool to resolve conflicts:
+    \item If you are using VS Code, you can use the built-in merge tool to resolve conflicts:
   \end{itemize}
   \centering
   \includegraphics[width=1\linewidth]{trainingmaterials/git-II/conflict_vscode.png}
@@ -158,11 +200,9 @@
         \end{itemize}
       \item Following lines: Detailed explanation of changes (if required).
     \end{itemize}
-    \item Do not keep your changes locally, push them.
-    \item Before pulling or pushing, synchronize your local repository index with the remote using:
-      \begin{itemize}
-        \item \texttt{git fetch}
-      \end{itemize}
+    \item Do not keep your changes only on your PC: push them at the end of every session.
+    \item \texttt{git fetch} downloads the new commits of the remote without changing your files;
+          \texttt{git pull} = \texttt{git fetch} + \texttt{git merge}.
     \item Push only tested code to \texttt{devel} and stable versions to \texttt{main}.
   \end{itemize}
 \end{frame}
@@ -171,49 +211,44 @@
 
 \begin{frame}{Working with Feature Branches}
   \begin{itemize}
-    \item Clone repository and create a feature branch:
+    \item Start from an updated \texttt{devel} and create the branch:
       \begin{itemize}
-        \item \texttt{git clone <repository\_url>}
-        \item \texttt{git checkout -b <feature\_branch>}
+        \item \texttt{git switch devel} and \texttt{git pull}
+        \item \texttt{git switch -c <feature\_branch>}
       \end{itemize}
-    \item Develop and test your feature.
-    \item Commit changes with a message:
+    \item Develop and test your feature. Commit often, with clear messages:
       \begin{itemize}
-        \item \texttt{git commit -m "Message"}
+        \item \texttt{git add <files>} and \texttt{git commit -m "feat: ..."}
       \end{itemize}
-    \item Fetch and pull the latest changes:
+    \item Upload the branch (the first time with \texttt{-u}):
       \begin{itemize}
-        \item \texttt{git fetch}
-        \item \texttt{git pull origin <feature\_branch>}
+        \item \texttt{git push -u origin <feature\_branch>}
       \end{itemize}
-    \item Resolve conflicts, if any.
-    \item Push your changes:
+    \item If \texttt{devel} changed meanwhile, bring those changes to your branch and test again:
       \begin{itemize}
-        \item \texttt{git push origin <feature\_branch>}
+        \item \texttt{git fetch} and \texttt{git merge origin/devel}
       \end{itemize}
+    \item Resolve conflicts, if any, and push.
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Merging Feature Branch into \texttt{devel}}
+\begin{frame}{Merging the Feature Branch into \texttt{devel}}
   \begin{itemize}
-    \item Switch to \texttt{devel} branch:
-      \begin{itemize}
-        \item \texttt{git checkout devel}
-      \end{itemize}
-    \item Fetch and pull the latest changes:
-      \begin{itemize}
-        \item \texttt{git fetch}
-        \item \texttt{git pull origin devel}
-      \end{itemize}
-    \item Run the merge:
-      \begin{itemize}
+    \item With a Pull Request on GitHub (recommended), or on the command line:
+      \begin{enumerate}
+        \item \texttt{git switch devel}
+        \item \texttt{git pull}
         \item \texttt{git merge <feature\_branch>}
-      \end{itemize}
-    \item Resolve conflicts, if any
-   \end{itemize}
+        \item Resolve conflicts, if any, and test.
+        \item \texttt{git push}
+      \end{enumerate}
+    \item When \texttt{devel} is stable, merge it into \texttt{main} in the same way and tag it
+          (for example \texttt{git tag lab3} and \texttt{git push origin lab3}).
+    \item Delete the branches you do not need any more: \texttt{git branch -d <feature\_branch>}.
+  \end{itemize}
 \end{frame}
 
-\begin{frame}{Using Git in VSCode}
+\begin{frame}{Using Git in VS Code}
   \includegraphics[width=1\linewidth]{trainingmaterials/git-II/vscode_git.png}
 \end{frame}
  

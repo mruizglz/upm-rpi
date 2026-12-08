@@ -4,20 +4,21 @@
   \begin{itemize}
     \item What is a Version Control System?
     \begin{itemize}
-      \item Manages changes in files (code/plain text).
-      \item Creates versions/revisions.
-      \item Reviews change history and traces changes.
+      \item Manages changes in files (code, configuration, plain text).
+      \item Creates versions (commits) that you can name (tags).
+      \item Shows the history: who changed what, when and why.
       \item Restores previous versions.
     \end{itemize}
     \item Benefits:
     \begin{itemize}
-      \item Useful for collaborative and individual work.
+      \item Useful for individual and collaborative work.
+      \item \textbf{Traceability}: you always know which version of the code built which image.
     \end{itemize}
     \item Tools:
     \begin{itemize}
-      \item CVS (1986, deprecated).
+      \item CVS (1986, obsolete).
       \item SVN (2000, centralized, heavy branches).
-      \item Git (2005, distributed, light branches).
+      \item Git (2005, distributed, light branches): the standard today.
       \item Mercurial (2005, simpler but less flexible).
     \end{itemize}
   \end{itemize}
@@ -26,98 +27,152 @@
 % Slide: Git Overview
 \section{Git Overview}
 \begin{frame}{Git Overview}
-  \begin{itemize}
-    \item Created by Linus Torvalds in 2005 for Linux kernel development.
-    \item Free, open source (GPL v2 license).
-    \item Available for Linux, Windows, MacOS, BSD, Solaris.
-    \item Features:
-    \begin{itemize}
-      \item Distributed collaboration.
-      \item Supports multiple, concurrent lines of development.
-    \end{itemize}
-    \item Hosting platforms: Bitbucket, GitLab, GitHub.
-    \includegraphics[width=0.5\linewidth]{trainingmaterials/git-I/giticon.pdf}
-  \end{itemize}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{itemize}
+        \item Created by Linus Torvalds in 2005 for the development of the Linux kernel.
+        \item Free and open source (GPL v2).
+        \item Available for Linux, Windows and macOS.
+        \item Features:
+        \begin{itemize}
+          \item Distributed: every clone has the complete history.
+          \item Many parallel lines of development (branches).
+        \end{itemize}
+        \item Hosting platforms: \textbf{GitHub} (this course), GitLab, Bitbucket, Codeberg.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{trainingmaterials/git-I/giticon.pdf}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 % Slide: Git Basic Concepts
-
 \begin{frame}{Git Basic Concepts}
   \begin{itemize}
-    \item Repository:
-    \begin{itemize}
-      \item Container of the project files and versions.
-      \item Contains the multiple versions of each file
-    \end{itemize}
-    \item Remote Repository:
-    \begin{itemize}
-      \item Located on a server, accessible by all developers.
-    \end{itemize}
-    \item Local Repository:
-    \begin{itemize}
-      \item Developers clone a copy of the remote repository (git clone)
-      \item Changes are committed locally and pushed to the remote repository (git add and git commit)
-      \item Changes are pushed to remote repos (git push)
-      \item Changes are pulled from remote repos (git pull)
-    \end{itemize}
+    \item \textbf{Repository}: the project files plus the history of all their versions.
+    \item \textbf{Remote repository}: a copy on a server (GitHub), shared by everyone.
+    \item \textbf{Local repository}: your copy, on your PC.
+    \item The four places where a change can be:
+    \begin{enumerate}
+      \item \textbf{Working directory}: the files you edit.
+      \item \textbf{Staging area}: the changes selected for the next commit (\texttt{git add}).
+      \item \textbf{Local repository}: the changes saved as a commit (\texttt{git commit}).
+      \item \textbf{Remote repository}: the commits uploaded to GitHub (\texttt{git push}).
+    \end{enumerate}
+    \item \texttt{git clone} makes the first local copy; \texttt{git pull} downloads the new
+          commits of the remote.
   \end{itemize}
 \end{frame}
 
 \begin{frame}{Git Basic Concepts II}
     \centering
-    \includegraphics[width=0.5\linewidth]{trainingmaterials/git-I/gitflow.pdf }
+    \includegraphics[width=0.5\linewidth]{trainingmaterials/git-I/gitflow.pdf}
 \end{frame}
-% Slide: Creating a Repository
 
-\begin{frame}{Creating a Repository}
+% Slide: Creating a Repository
+\section{Your Course Repository}
+\begin{frame}{Creating your Repository}
+  \textbf{Every student has his/her own repository}, even when working in pairs.
   \begin{enumerate}
-    \item Create an account at \href{https://github.com}{github.com} using your UPM email.
-    \item Create a repository named \textit{NameInitialLastName\_ESD} (e.g., textit{mruiz\_ESD}).
-    \item Add instructors with read/write access:
-    \begin{itemize}
-      \item a.pinas@alumnos.upm.es
-      \item mariano.ruiz@upm.es
-    \end{itemize}
+    \item Create an account at \href{https://github.com}{github.com} with your UPM e-mail.
+    \item Open the course template \url{https://github.com/mruizglz/rpi-student-template}
+          and click \textbf{Use this template $\rightarrow$ Create a new repository}.
+    \item Name: \texttt{<lab session code>-rpi-<name>.<surname>}, for example
+          \texttt{X010203A-rpi-name.surname}. The lab session code is the same for everyone
+          in your session.
+    \item Visibility: \textbf{Private}.
+    \item Give access to the instructors: \textbf{Settings $\rightarrow$ Collaborators
+          $\rightarrow$ Add people}, with the GitHub users given in class.
   \end{enumerate}
+  \vspace{2mm}
+  The template already contains the folders of the course (\texttt{buildroot/},
+  \texttt{br2-external/}, \texttt{src/}, \texttt{latex/}), the \texttt{.gitignore} and
+  \texttt{LABLOG.md}.
 \end{frame}
 
 % Slide: Setting Up a Workspace
-
-\begin{frame}{Setting Up a Workspace}
+\begin{frame}[fragile]{Setting Up the Host PC (once)}
   \begin{enumerate}
-    \item Install Git from \href{https://git-scm.com/downloads}{git-scm.com/downloads}. For example in Ubuntu: sudo apt install git
-    \item Clone the repository:
-    \begin{itemize}
-      \item Command: \texttt{git clone <repository URL>}.
-    \end{itemize}
-    \item Create folders and files in the cloned repository.
-    \item Commit changes:
-    \begin{itemize}
-      \item \texttt{git add <file\_path>}.
-      \item \texttt{git commit}.
-    \end{itemize}
-    \item Push changes to the repository:
-    \begin{itemize}
-      \item \texttt{git push origin main}.
-    \end{itemize}
+    \item Install git and the GitHub command-line tool:
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+sudo apt install git gh
+\end{minted}
+    \item Tell git who you are (it is written in every commit):
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+git config --global user.name  "Name Surname"
+git config --global user.email "name.surname@alumnos.upm.es"
+\end{minted}
+    \item Connect to GitHub. Your repository is private and GitHub does not accept
+          passwords for git:
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+gh auth login   # GitHub.com, HTTPS, Yes, web browser
+\end{minted}
+    \item Clone your repository, with Buildroot (a git \textbf{submodule}):
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+git clone --recurse-submodules https://github.com/<user>/<repo>.git
+\end{minted}
   \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Daily Work with git}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+git status            # what has changed?
+git diff              # show the changes
+git add LABLOG.md     # select changes
+git commit -m "lab0: first entry"
+git push              # upload to GitHub
+git log --oneline     # history
+git pull              # download changes
+\end{minted}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item Run \texttt{git status} before and after every command: it tells you what
+              to do next.
+        \item Commit small, complete steps with a clear message.
+        \item Push at the end of every session.
+        \item \texttt{.gitignore} lists the files that must not be committed
+              (\texttt{output/}, \texttt{dl/}: they can always be rebuilt).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Lab Log and Tags}
+  \begin{itemize}
+    \item \textbf{\texttt{LABLOG.md}}: write in every session what you did, what failed and
+          how you fixed it. Commit it with your code.
+    \item \textbf{Tags} name an important commit. When a lab works, tag it and upload the tag:
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+git tag lab0
+git push origin lab0
+\end{minted}
+    \item The instructors review your work at the tags \texttt{lab0} \ldots{} \texttt{lab6}.
+    \item The images you build show their version (for example \texttt{lab1-1-g1a2b3c4}):
+          from an image you can always go back to the exact commit.
+  \end{itemize}
 \end{frame}
 
 % Slide: Classwork/Homework
 \section{Classwork/Homework}
 \begin{frame}{Classwork/Homework}
   \begin{itemize}
-    \item Create your repository and set up the environment (username, email).
-    \item Invite instructors to your repository.
-    \item Familiarize yourself with Git commands (commit, push, pull).
-    \item Use the Bitbucket webpage to inspect changes.
-    \item Clone the repository on another computer and test commits/pushes.
+    \item Create your repository from the template and give access to the instructors.
+    \item Configure git and \texttt{gh} on the host PC, and clone your repository.
+    \item Write your first entry in \texttt{LABLOG.md}; commit, push and tag it as \texttt{lab0}.
+    \item Check the changes on the GitHub web page (commits, history, tags).
+    \item Clone the repository in a second place (another PC or the virtual machine),
+          commit a change there, and get it in the first clone with \texttt{git pull}.
     \item Research:
     \begin{itemize}
-      \item Updating a clone with changes from another clone.
-      \item Using a \texttt{.gitignore} file.
-      \item Understanding \texttt{origin} and \texttt{main}.
+      \item What do \texttt{origin} and \texttt{main} mean?
+      \item What is a \texttt{.gitignore} file? Look at the one of your repository.
+      \item What is a git submodule? Why is Buildroot a submodule of your repository?
     \end{itemize}
   \end{itemize}
 \end{frame}
-
