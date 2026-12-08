@@ -6,25 +6,34 @@
     \item The project started in 2006 to inspire children and improve their computing skills.
     \item It was inspired by the BBC Micro project from 1981.
     \item The official launch was on February 29, 2012, with 10,000 boards in the first run.
-    \item By 2024, over 60 million units had been sold, primarily manufactured in Wales.
-    \item It is the third-best-selling general-purpose computer, after the PC and the Mac.
+    \item More than 75 million units sold by 2026, most of them made in Wales (UK).
+    \item In 2025 it sold, for the first time, more microcontroller chips (8.4 million RP2040/RP2350)
+          than boards and modules (7.6 million).
+    \item Today it is used in education, by makers and, more and more, inside industrial products.
   \end{itemize}
 \end{frame}
 
 % Raspberry Pi Products Evolution Slide
 
 \begin{frame}{The Raspberry Pi Products Evolution}
-  \begin{itemize}
-    \item Raspberry Pi 1 Model B
-    \item Raspberry Pi 2/3 Model B/B+
-    \item Raspberry Pi 4 Model B
-    \item Raspberry Pi Zero
-    \item Raspberry Pi Compute Module
-    \item Raspberry Pi 5 Model B
-  \end{itemize}
-  \begin{center}
-    \includegraphics[width=0.8\textwidth]{trainingmaterials/rpibasics/evolution.png} 
-  \end{center}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item Raspberry Pi 1 Model B
+        \item Raspberry Pi 2/3 Model B/B+
+        \item Raspberry Pi 4 Model B
+        \item Raspberry Pi Zero
+        \item Raspberry Pi Compute Module (CM1 to CM5): the same computer on a module, for products
+        \item Raspberry Pi 5 Model B; Raspberry Pi 400/500 (computer inside a keyboard)
+        \item Raspberry Pi Pico and Pico 2 (RP2040/RP2350): \textbf{microcontroller} boards, no Linux
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{trainingmaterials/rpibasics/evolution.png}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 % Block Diagram Slide
@@ -37,46 +46,58 @@
 % Hardware Specifications Slide
 \section{Hardware Specifications}
 \begin{frame}{Hardware Specifications I}
+  \small
   \begin{itemize}
-  \item \textbf{Broadcom SoC:} Includes CPU, GPU, and DSP.
+  \item \textbf{Broadcom SoC:} CPU, GPU, video and camera (ISP) in one chip.
       \begin{itemize}
-        \item RPI1: BCM2835, ARM 11 at 700MHz (ARMv6)
-        \item RPI2: BCM2836, Quad-Core ARM Cortex A7 at 900MHz (ARMv7-A)
-        \item RPI3: BCM2837, Quad-Core ARM Cortex A53 at 1.2GHz (ARMv8)
-        \item RPI4: BCM2711, Quad-Core ARM Cortex A72 at 1.5GHz (ARMv8)
-        \item RPI5: BCM2712, Quad-Core ARM Cortex A76 at 2.4GHz (ARMv8)
-      \end{itemize}   
-  \item \textbf{Memory:} The RAM is physically stacked on top of the Broadcom media processor (package-on-package technology). Ranges from 512MB (RPI1) to 8GB (RPI5).
-  \item \textbf{GPU: }Provides OpenGL ES 1.1, OpenGL ES 2.0, hardware-accelerated OpenVG 1.1, Open EGL, OpenMAX and 1080p30 H.264 high-profile decode. Increase in clock frequency and 3D capabilities with the new models.
+        \item RPi 1: BCM2835, ARM11 at 700 MHz (ARMv6, 32-bit)
+        \item RPi 2: BCM2836, 4 $\times$ Cortex-A7 at 900 MHz (ARMv7-A, 32-bit)
+        \item RPi 3: BCM2837, 4 $\times$ Cortex-A53 at 1.2 GHz (3B+: 1.4 GHz) (ARMv8-A, 64-bit)
+        \item RPi 4: BCM2711, 4 $\times$ Cortex-A72 at 1.5 GHz (recent boards: 1.8 GHz) (ARMv8-A)
+        \item RPi 5: BCM2712, 4 $\times$ Cortex-A76 at 2.4 GHz (ARMv8.2-A)
+      \end{itemize}
+  \item \textbf{Memory:} from 256/512 MB (RPi 1) to 16 GB (RPi 5).
+        On the RPi 1 the RAM is stacked on top of the SoC (package-on-package);
+        on the RPi 4 and 5 it is a separate LPDDR4/LPDDR4X chip.
+  \item \textbf{GPU (VideoCore):}
+      \begin{itemize}
+        \item VideoCore IV (RPi 1--3): OpenGL ES 2.0, H.264 decode.
+        \item VideoCore VI (RPi 4): OpenGL ES 3.1, Vulkan; H.264 and 4K HEVC decode.
+        \item VideoCore VII (RPi 5): OpenGL ES 3.1, Vulkan 1.2, 4Kp60 HEVC decode.
+              No H.264 hardware decoder: the CPU is fast enough to do it.
+      \end{itemize}
    \end{itemize}
 \end{frame}
 
-\begin{frame}{Hardware specifications II}
+\begin{frame}{Hardware Specifications II}
     \begin{itemize}
-        \item LAN9512 providing: 10/100Mb Ethernet (Auto-MDIX) (RPI4 and RPI5 supports 1GbE)
-        \item 2x USB 2.0 (RPI), 4 xUSB 2.0 in (RPI2/3), 2 xUSB 2.0 + 2 xUSB 3.0 (RPI4 and RPI5)
-        \item Power: 5V DC (RPI 1-3 via micro-USB, RPI4/5 via USB-C)
-        \item DSIinterface. 15-pin surface mounted flat flex connector, providing two data lanes, one clock lane, 3.3V and GND.
-        \item HDMI connector providing type with A HDMI 1.3a out (RPI4/5 2x micro-HDMI)
+        \item \textbf{Ethernet:} RPi 1--3: 10/100 Mb/s through a USB chip (LAN9512/LAN9514);
+              RPi 3B+: Gigabit over USB 2.0 (LAN7515, about 300 Mb/s); RPi 4 and 5: real Gigabit Ethernet.
+        \item \textbf{Wireless:} Wi-Fi and Bluetooth from the RPi 3 (dual-band from the 3B+).
+        \item \textbf{USB:} 2 $\times$ USB 2.0 (RPi 1 B), 4 $\times$ USB 2.0 (RPi 2/3),
+              2 $\times$ USB 2.0 + 2 $\times$ USB 3.0 (RPi 4 and 5).
+        \item \textbf{Power:} 5 V. Micro-USB (RPi 1--3), USB-C 3 A (RPi 4), USB-C 5 A (RPi 5).
+        \item \textbf{Display:} one HDMI (RPi 1--3), two micro-HDMI with 4K (RPi 4 and 5),
+              MIPI DSI connector for flat-cable displays.
+        \item \textbf{PCIe} (RPi 5): one PCIe 2.0 lane for an NVMe disk or an AI accelerator.
+        \item \textbf{RP1} (RPi 5): an I/O chip designed by Raspberry Pi, connected to the SoC by PCIe.
+              It provides most of the I/O: USB, Ethernet, GPIO, I2C, SPI, UART, camera and display.
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Hardware specifications III}
+\begin{frame}{Hardware Specifications III}
 \begin{itemize}
-    \item Composite Video connector: RCA (RPI1)
-     \item MIPICSI-2interface. 15-pin surface mounted flat flex connector.
-     \item Audio connector: 3.5mm stereo jack (output only)
-     \item SD/MMC/SDIO memory card slot (underside) (microSD since RPI2)
-     \item 40-pin (2x20) 2.54 mm header expansion, providing: (26 on RPI1):
-         \begin{itemize}
-             \item 12 GPIOsat 3v3
-            \item 2-pin UART serial console, 3v3 TTL (debug); or 2 GPIOs at 3v3
-            \item I²C interface (3v3); or 2 GPIOs at 3v3
-            \item SPI interface (3v3); or 5 GPIOs at 3v3
-            \item 3v3, 5v and GND supply pins
-            \item ARM JTAG (if pins are reconfigured in software - on Revision1.0 boards one signal would also need to be taken from S5)
-            \item I²S interface (if pins are reconfigured in software, hardware hack may be required)
-         \end{itemize}
+    \item \textbf{Camera:} MIPI CSI-2 connector (RPi 5: two 22-pin connectors, each for a camera or a display).
+    \item \textbf{Audio:} 3.5 mm jack, output only (RPi 1--4; it also carries composite video from the B+).
+          The RPi 5 has no jack: audio through HDMI, USB or I2S.
+    \item \textbf{Storage:} SD card (micro-SD from the B+ and the RPi 2); USB boot; NVMe on the RPi 5.
+    \item \textbf{40-pin header} (26 pins on the RPi 1 A/B):
+        \begin{itemize}
+            \item up to 28 GPIOs at \textbf{3.3 V} (not 5 V tolerant: 5 V on a GPIO pin can destroy the SoC)
+            \item alternative functions: UART (serial console), I2C, SPI, I2S/PCM, PWM, JTAG
+            \item 3.3 V, 5 V and GND supply pins
+            \item pins 27--28: I2C bus for the ID EEPROM of HAT boards
+        \end{itemize}
 \end{itemize}
 \end{frame}
 
@@ -89,15 +110,17 @@
   \begin{itemize}
     \item \textbf{Operating Systems:}
     \begin{itemize}
-      \item Raspbian: Debian-based distribution.Linux Debian-based distribution created by Raspberry-PI organization Installation process documented in Raspberry-PI foundation website You don’t need a hard disk but an SD-Card (as faster as possible). Complete Linux with development toots and applications
-      \item Ubuntu Core: Designed for IoT applications.
+      \item Raspberry Pi OS (formerly Raspbian): Debian-based distribution made by Raspberry Pi, 32 or 64-bit. No hard disk needed: it boots from an SD card (use a fast one). Complete Linux with development tools and applications.
+      \item Custom embedded Linux built with Buildroot or Yocto (this course).
+      \item Ubuntu Desktop and Server; Ubuntu Core, designed for IoT devices.
     \end{itemize}
-    \item \textbf{Bare metal}
+    \item \textbf{Bare metal:} your program runs directly on the hardware, with no operating system
+          (more common on microcontrollers such as the Pico).
     \item \textbf{Software Tools:}
     \begin{itemize}
       \item GNU Compiler, linker, and debuggers for ARM processors.
       \item Programming in C and C++.
-      \item Command line or Eclipse GUI.
+      \item Command line or Visual Studio Code.
     \end{itemize}
   \end{itemize}
 \end{frame}
@@ -111,7 +134,7 @@
       \begin{column}{0.5\textwidth}   
           \begin{itemize}
             \item Specialized computing system with specific-purpose hardware and software.
-            \item Part of a larger system with real-time constraints.
+            \item Part of a larger system, often with real-time, power or cost constraints.
             \item Examples: Router, network switch, smartphones, smartwatches, printers, gaming consoles.
           \end{itemize}
       \end{column}
@@ -172,7 +195,7 @@
 \begin{itemize}
   \item FreeRTOS
   \item Zephyr
-  \item ThreadX / Azure RTOS
+  \item Eclipse ThreadX (formerly Azure RTOS)
   \item CMSIS-RTOS V2 API
 \end{itemize}
 
@@ -217,7 +240,7 @@
 \textbf{Pros}
 \begin{itemize}
   \item Fast prototyping, lots of I/O and community support
-  \item Lower Non-Recurrent Engineering (NRE)initially
+  \item Lower Non-Recurring Engineering (NRE) cost initially
 \end{itemize}
 
 \textbf{Cons}
@@ -248,7 +271,7 @@
 \end{frame}
 
 
-\begin{frame}{Alternative \#6: SoC/SiP(System in Package) direct-to-board (full custom)}
+\begin{frame}{Alternative \#6: SoC/SiP (System in Package) direct-to-board (full custom)}
 \textbf{What it is:} place the SoC + DDR + Power management yourself
 \vspace{0.6em}
 
@@ -396,6 +419,292 @@ designed for acceleration workloads.
 
 
 
+% Market Trends Slides
+\section{Market Trends}
+\begin{frame}{Market Trends in Embedded Linux I}
+  \begin{itemize}
+    \item \textbf{Real time in the official kernel:} PREEMPT\_RT was merged in Linux 6.12 (2024)
+          for ARM64, RISC-V and x86. A real-time kernel is now a configuration option
+          (\texttt{CONFIG\_PREEMPT\_RT}), not an external patch.
+    \item \textbf{Long-term maintenance:} products live 10+ years. LTS kernels and LTS releases
+          of the build systems (this course: Buildroot 2025.02 LTS).
+    \item \textbf{Security is now a legal requirement in the EU:} Cyber Resilience Act (CRA).
+    \begin{itemize}
+      \item Since 11 September 2026: manufacturers must report actively exploited vulnerabilities
+            and severe incidents.
+      \item From 11 December 2027: the main obligations (secure by design, security updates).
+      \item Consequences: secure boot, OTA updates (SWUpdate, RAUC, Mender), list of all
+            software components and licences (SBOM; Buildroot: \texttt{make legal-info}).
+    \end{itemize}
+    \item \textbf{Traceability:} knowing exactly what is inside every image $\rightarrow$
+          configuration in git, as in this course.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Market Trends in Embedded Linux II}
+  \begin{itemize}
+    \item \textbf{Commercial embedded Linux platforms}: the vendor maintains the BSP, the security
+          updates and the update service, and gives support (Toradex Torizon, MontaVista,
+          SYSGO ELinOS, Wind River Linux).
+    \item \textbf{Containers on the device} (Docker, Podman): update the application without
+          rebuilding the whole system.
+    \item \textbf{Rust} in the kernel (since Linux 6.1) and in user space: memory-safe drivers and applications.
+    \item \textbf{RISC-V} SoCs running Linux, next to Arm.
+    \item \textbf{AI and DSP engines} in the SoC (see the next section).
+  \end{itemize}
+  \vspace{2mm}
+  \centering
+  \includegraphics[height=2.2cm]{trainingmaterials/rpibasics/torizon-hw.png}\hspace{5mm}
+  \includegraphics[height=2.2cm]{trainingmaterials/rpibasics/Montavista.png}
+\end{frame}
+
+% ======================================================================
+% Embedded Linux beyond the Raspberry Pi: SoC, SoC-FPGA/ACAP, AI at the edge
+% ======================================================================
+\section{Embedded Linux on SoCs, ACAPs and AI}
+
+\usetikzlibrary{positioning}
+\tikzset{
+  blk/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+              minimum height=7mm, inner sep=2pt},
+  cpu/.style={blk, fill=red!12},
+  acc/.style={blk, fill=orange!20},
+  per/.style={blk, fill=blue!8},
+  mem/.style={blk, fill=gray!15},
+  sw/.style={blk, fill=green!10, text width=42mm},
+  arr/.style={-latex, thick}
+}
+
+\begin{frame}{What is inside a System-on-Chip (SoC)?}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item One chip with \textbf{everything a computer needs}, except the RAM and the storage.
+        \item \textbf{CPU cores} (Arm Cortex-A) run Linux.
+        \item \textbf{Accelerators} do specific jobs faster and with less energy: GPU (graphics), video codec, ISP (camera), DSP, NPU (neural networks).
+        \item \textbf{Peripherals} connect the outside world: I2C, SPI, UART, GPIO, USB, Ethernet, PCIe, camera (CSI).
+        \item Your RPi 4 has a BCM2711 SoC; the RPi 5 a BCM2712.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[node distance=2mm]
+        \node[draw, thick, rounded corners, minimum width=52mm, minimum height=44mm] (soc) {};
+        \node[anchor=north, font=\scriptsize\bfseries] at (soc.north) {SoC};
+        \node[cpu, minimum width=48mm] (cpu) at ([yshift=-9mm]soc.north) {4 $\times$ Arm Cortex-A (Linux)};
+        \node[acc, minimum width=14.5mm, below=of cpu.south west, anchor=north west] (gpu) {GPU};
+        \node[acc, minimum width=14.5mm, right=1.25mm of gpu] (isp) {ISP\\[-1pt]video};
+        \node[acc, minimum width=14.5mm, right=1.25mm of isp] (npu) {NPU\\[-1pt]DSP};
+        \node[per, minimum width=48mm, below=of gpu.south west, anchor=north west] (per) {I2C, SPI, UART, GPIO, USB,\\[-1pt]Ethernet, PCIe, CSI, \ldots};
+        \node[mem, below=4mm of soc.south, xshift=-13mm, minimum width=20mm] (ram) {DDR RAM};
+        \node[mem, below=4mm of soc.south, xshift=13mm, minimum width=20mm] (sd) {SD / eMMC};
+        \draw[arr, <->] (ram.north) -- (ram.north |- soc.south);
+        \draw[arr, <->] (sd.north) -- (sd.north |- soc.south);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Same Linux, many SoCs: what changes from board to board}
+  \begin{itemize}
+    \item The applications, the libraries and most of the kernel are \textbf{the same} on every SoC.
+    \item What changes is the \textbf{board support package (BSP)}:
+    \begin{itemize}
+      \item \textbf{Bootloader and firmware}: how the chip starts (RPi: GPU firmware; others: U-Boot).
+      \item \textbf{Device tree}: a text file that describes the hardware to the kernel (which I2C bus, which pins, which address).
+      \item \textbf{Drivers}: kernel modules for the SoC peripherals and accelerators.
+      \item \textbf{Vendor kernel}: sometimes a fork with extra drivers (as \texttt{raspberrypi/linux}).
+    \end{itemize}
+    \item Build systems (\textbf{Buildroot}, \textbf{Yocto}) put the BSP and your application together in one image.
+      In this course: Buildroot + the RPi 4 BSP.
+  \end{itemize}
+  \vspace{1mm}
+  \centering\scriptsize
+  \begin{tabular}{@{}lll@{}}
+    \textbf{SoC} & \textbf{CPU} & \textbf{Extra engines} \\ \hline
+    Broadcom BCM2711 (RPi 4) & 4 $\times$ Cortex-A72 & GPU, video \\
+    NXP i.MX 8M Plus & 4 $\times$ Cortex-A53, Cortex-M7 & GPU, ISP, DSP, NPU \\
+    AMD Zynq UltraScale+ MPSoC & 4 $\times$ Cortex-A53, 2 $\times$ Cortex-R5 & FPGA, GPU \\
+    AMD Versal AI Edge & Cortex-A72/A78AE, Cortex-R & FPGA, AI Engines \\
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Linux on SoC-FPGAs and ACAPs: control and data planes}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Linux runs on the Arm cores} (the \emph{processing system}). It does the
+              \textbf{control plane}: configuration, network, storage, user interface, updates.
+        \item The \textbf{FPGA fabric} and the \textbf{AI Engines} do the \textbf{data plane}:
+              the fast, parallel processing of samples, images or packets.
+        \item Linux sees the accelerators as \textbf{devices}:
+        \begin{itemize}
+          \item described in the device tree,
+          \item used through drivers (DMA, UIO, V4L2, XRT),
+          \item the FPGA can be (re)loaded from Linux (\emph{FPGA manager}).
+        \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \node[draw, thick, rounded corners, minimum width=54mm, minimum height=50mm] (chip) {};
+        \node[anchor=north, font=\scriptsize\bfseries] at (chip.north) {SoC-FPGA / ACAP};
+        \node[cpu, minimum width=48mm, minimum height=13mm] (ps) at ([yshift=-13mm]chip.north)
+          {\textbf{Processing system}\\ Arm Cortex-A: \textbf{Linux}\\ Cortex-R: real time};
+        \node[acc, minimum width=22mm, minimum height=13mm] (pl) at ([xshift=-13mm, yshift=12mm]chip.south)
+          {\textbf{FPGA fabric}\\ custom I/O,\\ filters};
+        \node[acc, minimum width=22mm, minimum height=13mm] (aie) at ([xshift=13mm, yshift=12mm]chip.south)
+          {\textbf{AI Engines}\\ vector / ML\\ (ACAP)};
+        \draw[arr, <->] (ps.south -| pl.north) -- node[left, font=\tiny, align=right]{AXI\\DMA} (pl.north);
+        \draw[arr, <->] (ps.south -| aie.north) -- node[right, font=\tiny]{NoC} (aie.north);
+        \draw[arr, <->] (pl.east) -- (aie.west);
+        \node[font=\tiny, align=center, below=1mm of chip.south] {ADC, cameras, high-speed links $\rightarrow$ data plane};
+        \node[font=\tiny, align=center, above=0.5mm of chip.north] {network, UI, storage $\leftarrow$ control plane};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Example: AMD Versal adaptive SoC (ACAP)}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item Heterogeneous chip: Arm application cores, real-time cores, programmable logic,
+              \textbf{AI Engines} and a network-on-chip.
+        \item \textbf{Versal AI Edge Gen 2}: up to 8 Cortex-A78AE cores and new AI Engines for
+              pre-processing, inference and post-processing in one chip.
+        \item AMD provides open-source Linux drivers and builds the system with \textbf{Yocto}.
+        \item Typical uses: automotive (ADAS), robotics, industrial vision, radar, scientific instruments.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{trainingmaterials/rpibasics/xilinxacap.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------- AI at the edge ----------------------------
+\begin{frame}{AI at the edge: what and why}
+  \begin{itemize}
+    \item \textbf{Edge AI}: the neural network runs \textbf{on the device}, next to the sensor,
+          not in a data centre.
+    \item \textbf{Training} (learning from data) is done on a PC or in the cloud.
+          The device only does \textbf{inference} (using the trained model).
+    \item Why at the edge?
+    \begin{itemize}
+      \item \textbf{Latency}: the answer in milliseconds (a robot, a car, a machine).
+      \item \textbf{Privacy}: images and audio never leave the device.
+      \item \textbf{Bandwidth and cost}: send results (``3 people'') instead of video.
+      \item \textbf{Works offline}.
+    \end{itemize}
+    \item Limits: little memory, little power, and the model must be made smaller
+          (\textbf{quantization}: 32-bit floats $\rightarrow$ 8-bit or 4-bit integers).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The edge AI workflow}
+  \centering
+  \begin{tikzpicture}[node distance=5mm, every node/.style={font=\scriptsize}]
+    \node[blk, fill=gray!15, minimum width=22mm, minimum height=12mm] (data) {\textbf{1. Data}\\ images, sensor\\ samples, labels};
+    \node[blk, fill=blue!10, minimum width=22mm, minimum height=12mm, right=of data] (train) {\textbf{2. Train}\\ PC / cloud\\ PyTorch, Keras};
+    \node[blk, fill=orange!20, minimum width=22mm, minimum height=12mm, right=of train] (conv) {\textbf{3. Convert}\\ quantize (INT8)\\ compile};
+    \node[blk, fill=green!12, minimum width=24mm, minimum height=12mm, right=of conv] (dev) {\textbf{4. Run on device}\\ runtime + driver\\ (embedded Linux)};
+    \draw[arr] (data) -- (train); \draw[arr] (train) -- (conv); \draw[arr] (conv) -- (dev);
+    \draw[arr, dashed] (dev.south) -- ++(0,-6mm) -| node[pos=0.25, below]{\textbf{5. Improve}: collect new data in the field and retrain} (data.south);
+  \end{tikzpicture}
+  \vspace{3mm}
+  \begin{itemize}
+    \item \textbf{Formats and runtimes}: LiteRT (TensorFlow Lite), ONNX Runtime, vendor SDKs
+          (Hailo, NXP eIQ, AMD Vitis AI, NVIDIA TensorRT).
+    \item Each accelerator needs its own \textbf{compiler} for the model, and a \textbf{kernel driver + firmware}
+          on the device: that is where embedded Linux comes in.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Where the AI runs: the options}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+    \textbf{Where} & \textbf{Example} & \textbf{Good for} \\ \hline
+    CPU only & RPi 4 with LiteRT & small models: sensor data, keyword spotting \\
+    NPU in the SoC & NXP i.MX 8M Plus (NPU up to 2.3 TOPS) & industrial vision at low power \\
+    Add-on accelerator & RPi 5 + AI HAT+ (Hailo-8L/8, 13/26 TOPS) or AI HAT+ 2 (Hailo-10H, 40 TOPS INT4) & object detection; AI HAT+ 2: small LLMs and VLMs \\
+    GPU module & NVIDIA Jetson Orin Nano Super (67 TOPS) & robotics, several cameras, generative AI \\
+    SoC-FPGA, ACAP & AMD Zynq UltraScale+, Versal AI Edge & custom sensors, very low and fixed latency \\
+  \end{tabular}
+
+  \vspace{2mm}
+  \textbf{TOPS} = tera (10\textsuperscript{12}) operations per second. Compare them with care:
+  INT8 and INT4 TOPS are not the same, and the real speed depends on the model and the memory.
+\end{frame}
+
+\begin{frame}{Embedded Linux in an edge AI device}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}[node distance=1.2mm]
+        \node[sw, fill=red!10] (app) {\textbf{Your application} (C/C++, Python)};
+        \node[sw, below=of app] (rt) {AI runtime (LiteRT, ONNX, vendor SDK)};
+        \node[sw, below=of rt] (lib) {libcamera, OpenCV, MQTT, \ldots};
+        \node[sw, fill=blue!8, below=of lib] (kern) {Linux kernel: camera (V4L2),\\ I2C, network, \textbf{accelerator driver}};
+        \node[sw, fill=gray!15, below=of kern] (hw) {SoC: CPU + accelerators\\ (NPU, GPU, FPGA) + sensors};
+        \node[font=\tiny, right=1mm of rt, align=left, text width=14mm] {user\\space};
+        \node[font=\tiny, right=1mm of kern, align=left, text width=14mm] {kernel\\space};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item Each layer is a \textbf{package} in your image: Buildroot or Yocto builds it
+              with the same toolchain you use in this course.
+        \item The \textbf{device tree} and the \textbf{driver} make the accelerator visible
+              (for example \texttt{/dev/hailo0}).
+        \item The application reads the sensors, calls the runtime and sends the results
+              (as in the IoT lab of this course).
+        \item Updates, security and remote access are as important as the model.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{With your kit: a first step towards edge AI}
+  \begin{itemize}
+    \item Your RPi 4 has no NPU, but its CPU is enough for \textbf{small models on sensor data}:
+    \begin{itemize}
+      \item \textbf{Accelerometer (MPU-6000)}: recognise gestures or vibration patterns
+            (still, walking, shaking, a machine that is not working well).
+      \item \textbf{Colour sensor (TCS34725)}: classify objects by colour.
+    \end{itemize}
+    \item The same steps as the big systems:
+    \begin{enumerate}
+      \item record labelled data with your C/C++ program over I2C,
+      \item train a small network on the PC,
+      \item convert it to LiteRT (INT8),
+      \item cross-compile the runtime and your program, and run them on the RPi.
+    \end{enumerate}
+    \item With a camera, the RPi 5 and an AI HAT+ the same flow works for vision.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary: choosing the platform}
+  \centering\footnotesize
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+    \textbf{Platform} & \textbf{What Linux does} & \textbf{Choose it when} \\ \hline
+    SBC / SoC (RPi) & everything & prototypes, gateways, user interface \\
+    SoC with NPU & everything; the NPU runs the model & vision or audio AI at low power \\
+    SoC-FPGA & control plane; the FPGA does the fast I/O & custom interfaces, fixed latency \\
+    ACAP & control plane; FPGA + AI Engines do the data plane & high-rate signal processing and AI in one chip \\
+  \end{tabular}
+
+  \vspace{3mm}
+  \normalsize
+  In all of them the skills are the same as in this course:\\
+  \textbf{cross-compiling, a build system, the device tree, drivers and git}.
+\end{frame}
+
 % Embedded System Design with Raspberry Pi Slide
 \section{Designing with Raspberry Pi}
 \begin{frame}{Embedded System Design with Raspberry Pi}
@@ -408,54 +717,17 @@ designed for acceleration workloads.
     \item Develop, debug, and deploy applications using:
     \begin{itemize}
         \item GNU tools
-        \item Eclipse Environment and/or Visual Code
+        \item Visual Studio Code (remote development and debugging)
     \end{itemize}
 \end{itemize}
-\end{frame}
-
-% Market Trends Slide
-
-\section{Market Trends}
-\begin{frame}{Market Trends I}
-  \begin{itemize}
-    \item \centering \includegraphics[scale=0.5]{trainingmaterials/rpibasics/torizon-hw.png}.
-    \item \includegraphics[scale=0.5]{trainingmaterials/rpibasics/Montavista.png}
-  \end{itemize}
-\end{frame}
-
-
-\begin{frame}{Market Trends II}
-    \begin{itemize}
-        \item Industrial grade Linux
-        \item Powerful features to build state-of-the-art embedded solutions
-        \item Strong focus on Security with container support and services
-        \item Time-saving and cost-efficient application development
-        \item Drivers, connectivity stacks, real-time extensions, support for industrial hardware and graphical development environment
-        \item Engineers support with experience in industrial applications
-    \end{itemize}
-    \begin{itemize}
-        \item \centering \includegraphics[scale=0.15]{trainingmaterials/rpibasics/SYSGO_graphic_elinos_embedded_linux.png}
-    \end{itemize}
-\end{frame}
-
-
-\begin{frame}{Market Trends in Advanced Embedded Systems}
-  \begin{itemize}
-    \item Increasing adoption of AI engines and DSP engines.
-    \item Use of adaptable hardware (e.g., Xilinx Versal, Intel Agilex).
-    \item Embedded Linux plays a critical role in modern systems.
-    \begin{itemize}
-        \item \centering \includegraphics[scale=0.5]{trainingmaterials/rpibasics/xilinxacap.png}
-    \end{itemize}
-  \end{itemize}
 \end{frame}
 
 % Student Research Slide
 \section{Student Research}
 \begin{frame}{Student Research Topics I}
- Research about these questions and prepare a report (you have to submit it to moodle)
+ Research these questions and write the answers in a file in your repository (for example \texttt{docs/research.md}); commit and push it.
  \begin{itemize}
-    \item What is the architecture of the Raspberry Pi 4 Model B+ core? Is it a 32-bit or 64-bit core?
+    \item What is the architecture of the Raspberry Pi 4 Model B core? Is it a 32-bit or 64-bit core?
     \item What is bare-metal programming?
     \item What software tools are required for bare-metal programming?
     \item What are the advantages/disadvantages of using bare metal programming vs. operating system programming?
@@ -478,6 +750,8 @@ designed for acceleration workloads.
     \item What are the main advantages of using GPUs?
     \item What is the typical programming method for developing applications with GPUs?
     \item Identify the most common Linux Distributions. What are the differences among them?
+    \item What is an NPU? Name two SoCs that include one.
+    \item What is the difference between training and inference? Why is a model quantized before running it on an embedded device?
 \end{itemize}
 \end{frame}
 
