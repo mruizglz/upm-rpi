@@ -125,7 +125,7 @@
           add your partner's repository as a second remote:
   \end{itemize}
 \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
-git remote add partner https://github.com/<partner>/<repo>.git
+git remote add partner git@github.com:<partner>/<repo>.git
 git fetch partner                 # download the partner's commits
 git log --oneline partner/devel   # look at them
 git merge partner/devel           # bring them to your branch
