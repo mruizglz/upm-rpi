@@ -95,25 +95,52 @@
 % Slide: Setting Up a Workspace
 \begin{frame}[fragile]{Setting Up the Host PC (once)}
   \begin{enumerate}
-    \item Install git and the GitHub command-line tool:
+    \item Install git:
 \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
-sudo apt install git gh
+sudo apt install git
 \end{minted}
     \item Tell git who you are (it is written in every commit):
 \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
 git config --global user.name  "Name Surname"
 git config --global user.email "name.surname@alumnos.upm.es"
 \end{minted}
-    \item Connect to GitHub. Your repository is private and GitHub does not accept
-          passwords for git:
+    \item Create your SSH key (press Enter to accept \texttt{\textasciitilde/.ssh/id\_ed25519},
+          then choose a passphrase):
 \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
-gh auth login   # GitHub.com, HTTPS, Yes, web browser
+ssh-keygen -t ed25519 -C "name.surname@alumnos.upm.es"
 \end{minted}
-    \item Clone your repository, with Buildroot (a git \textbf{submodule}):
+    \item Load the key in the SSH agent, so that you do not type the passphrase in every push:
 \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
-git clone --recurse-submodules https://github.com/<user>/<repo>.git
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
 \end{minted}
   \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Connecting to GitHub with SSH}
+  \begin{enumerate}
+    \item Show your \textbf{public} key and copy it:
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+cat ~/.ssh/id_ed25519.pub
+\end{minted}
+    \item On GitHub: \textbf{Settings $\rightarrow$ SSH and GPG keys $\rightarrow$ New SSH key};
+          paste the key and give it a title (for example \emph{Lab PC} or \emph{Ubuntu VM}).
+    \item Test the connection; it answers \texttt{Hi <user>! You've successfully authenticated}:
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+ssh -T git@github.com
+\end{minted}
+    \item Clone your repository with the \textbf{SSH} URL, with Buildroot (a git \textbf{submodule}):
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+git clone --recurse-submodules git@github.com:<user>/<repo>.git
+\end{minted}
+  \end{enumerate}
+  \begin{alertblock}{}
+    \footnotesize
+    \texttt{id\_ed25519} is your \textbf{private} key: never copy it, share it or commit it.
+    Only the \texttt{.pub} file goes to GitHub.
+    Each PC has its own key: if you work on the lab PC and on the virtual machine,
+    create a key on each one and add both to GitHub.
+  \end{alertblock}
 \end{frame}
 
 \begin{frame}[fragile]{Daily Work with git}
@@ -163,7 +190,8 @@ git push origin lab0
 \begin{frame}{Classwork/Homework}
   \begin{itemize}
     \item Create your repository from the template and give access to the instructors.
-    \item Configure git and \texttt{gh} on the host PC, and clone your repository.
+    \item Configure git, create your SSH key, add it to GitHub and test it with
+          \texttt{ssh -T git@github.com}; then clone your repository.
     \item Write your first entry in \texttt{LABLOG.md}; commit, push and tag it as \texttt{lab0}.
     \item Check the changes on the GitHub web page (commits, history, tags).
     \item Clone the repository in a second place (another PC or the virtual machine),
@@ -173,6 +201,8 @@ git push origin lab0
       \item What do \texttt{origin} and \texttt{main} mean?
       \item What is a \texttt{.gitignore} file? Look at the one of your repository.
       \item What is a git submodule? Why is Buildroot a submodule of your repository?
+      \item What is the difference between the private and the public key? How can GitHub
+            check who you are without receiving your private key?
     \end{itemize}
   \end{itemize}
 \end{frame}

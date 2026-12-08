@@ -1,10 +1,10 @@
 \section{Git Basics}
-\begin{frame}{Brief Recap}
+\begin{frame}[fragile]{Brief Recap}
   \begin{columns}[T]
-  
-    \begin{column}{0.6\textwidth}
+    \begin{column}{0.64\textwidth}
+      \small
       \begin{itemize}
-        \item Clone a repository (\texttt{git clone})
+        \item Clone a repository with its SSH URL (\texttt{git clone})
         \item Create and edit files
         \item Stage changes (\texttt{git add})
         \item Commit changes (\texttt{git commit})
@@ -12,13 +12,20 @@
         \item Download the latest changes from the repository (\texttt{git pull})
       \end{itemize}
     \end{column}
-
-
-    \begin{column}{0.4\textwidth}
+    \begin{column}{0.34\textwidth}
       \centering
-      \includegraphics[width=0.9\linewidth]{trainingmaterials/git-II/repo.png}
+      \includegraphics[width=\linewidth]{trainingmaterials/git-II/repo.png}
     \end{column}
   \end{columns}
+  \vspace{2mm}
+  \small
+  Check the URL of your remote with \texttt{git remote -v}. It must be the SSH one;
+  if it starts with \texttt{https://}, change it:
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+git clone git@github.com:<user>/<repo>.git                  # clone with SSH
+git remote -v                                               # show the remotes
+git remote set-url origin git@github.com:<user>/<repo>.git  # HTTPS -> SSH
+\end{minted}
 \end{frame}
 
 \section{Branching in Git}
@@ -125,7 +132,7 @@
           add your partner's repository as a second remote:
   \end{itemize}
 \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
-git remote add partner https://github.com/<partner>/<repo>.git
+git remote add partner git@github.com:<partner>/<repo>.git
 git fetch partner                 # download the partner's commits
 git log --oneline partner/devel   # look at them
 git merge partner/devel           # bring them to your branch
@@ -134,6 +141,8 @@ git push                          # upload them to your repository
   \begin{itemize}
     \item \texttt{origin} is your repository; \texttt{partner} is the other one.
           Both histories keep the author of every commit.
+    \item Your SSH key gives you access to both: you are a collaborator of your partner's
+          repository, so no new key is needed.
     \item You can also review the Pull Requests of your partner.
   \end{itemize}
 \end{frame}
