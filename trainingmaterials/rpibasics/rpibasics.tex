@@ -6,25 +6,34 @@
     \item The project started in 2006 to inspire children and improve their computing skills.
     \item It was inspired by the BBC Micro project from 1981.
     \item The official launch was on February 29, 2012, with 10,000 boards in the first run.
-    \item By 2024, over 60 million units had been sold, primarily manufactured in Wales.
-    \item It is the third-best-selling general-purpose computer, after the PC and the Mac.
+    \item More than 75 million units sold by 2026, most of them made in Wales (UK).
+    \item In 2025 it sold, for the first time, more microcontroller chips (8.4 million RP2040/RP2350)
+          than boards and modules (7.6 million).
+    \item Today it is used in education, by makers and, more and more, inside industrial products.
   \end{itemize}
 \end{frame}
 
 % Raspberry Pi Products Evolution Slide
 
 \begin{frame}{The Raspberry Pi Products Evolution}
-  \begin{itemize}
-    \item Raspberry Pi 1 Model B
-    \item Raspberry Pi 2/3 Model B/B+
-    \item Raspberry Pi 4 Model B
-    \item Raspberry Pi Zero
-    \item Raspberry Pi Compute Module
-    \item Raspberry Pi 5 Model B
-  \end{itemize}
-  \begin{center}
-    \includegraphics[width=0.8\textwidth]{trainingmaterials/rpibasics/evolution.png} 
-  \end{center}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item Raspberry Pi 1 Model B
+        \item Raspberry Pi 2/3 Model B/B+
+        \item Raspberry Pi 4 Model B
+        \item Raspberry Pi Zero
+        \item Raspberry Pi Compute Module (CM1 to CM5): the same computer on a module, for products
+        \item Raspberry Pi 5 Model B; Raspberry Pi 400/500 (computer inside a keyboard)
+        \item Raspberry Pi Pico and Pico 2 (RP2040/RP2350): \textbf{microcontroller} boards, no Linux
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{trainingmaterials/rpibasics/evolution.png}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 % Block Diagram Slide
@@ -37,46 +46,58 @@
 % Hardware Specifications Slide
 \section{Hardware Specifications}
 \begin{frame}{Hardware Specifications I}
+  \small
   \begin{itemize}
-  \item \textbf{Broadcom SoC:} Includes CPU, GPU, and DSP.
+  \item \textbf{Broadcom SoC:} CPU, GPU, video and camera (ISP) in one chip.
       \begin{itemize}
-        \item RPI1: BCM2835, ARM 11 at 700MHz (ARMv6)
-        \item RPI2: BCM2836, Quad-Core ARM Cortex A7 at 900MHz (ARMv7-A)
-        \item RPI3: BCM2837, Quad-Core ARM Cortex A53 at 1.2GHz (ARMv8)
-        \item RPI4: BCM2711, Quad-Core ARM Cortex A72 at 1.5GHz (ARMv8)
-        \item RPI5: BCM2712, Quad-Core ARM Cortex A76 at 2.4GHz (ARMv8)
-      \end{itemize}   
-  \item \textbf{Memory:} The RAM is physically stacked on top of the Broadcom media processor (package-on-package technology). Ranges from 512MB (RPI1) to 8GB (RPI5).
-  \item \textbf{GPU: }Provides OpenGL ES 1.1, OpenGL ES 2.0, hardware-accelerated OpenVG 1.1, Open EGL, OpenMAX and 1080p30 H.264 high-profile decode. Increase in clock frequency and 3D capabilities with the new models.
+        \item RPi 1: BCM2835, ARM11 at 700 MHz (ARMv6, 32-bit)
+        \item RPi 2: BCM2836, 4 $\times$ Cortex-A7 at 900 MHz (ARMv7-A, 32-bit)
+        \item RPi 3: BCM2837, 4 $\times$ Cortex-A53 at 1.2 GHz (3B+: 1.4 GHz) (ARMv8-A, 64-bit)
+        \item RPi 4: BCM2711, 4 $\times$ Cortex-A72 at 1.5 GHz (recent boards: 1.8 GHz) (ARMv8-A)
+        \item RPi 5: BCM2712, 4 $\times$ Cortex-A76 at 2.4 GHz (ARMv8.2-A)
+      \end{itemize}
+  \item \textbf{Memory:} from 256/512 MB (RPi 1) to 16 GB (RPi 5).
+        On the RPi 1 the RAM is stacked on top of the SoC (package-on-package);
+        on the RPi 4 and 5 it is a separate LPDDR4/LPDDR4X chip.
+  \item \textbf{GPU (VideoCore):}
+      \begin{itemize}
+        \item VideoCore IV (RPi 1--3): OpenGL ES 2.0, H.264 decode.
+        \item VideoCore VI (RPi 4): OpenGL ES 3.1, Vulkan; H.264 and 4K HEVC decode.
+        \item VideoCore VII (RPi 5): OpenGL ES 3.1, Vulkan 1.2, 4Kp60 HEVC decode.
+              No H.264 hardware decoder: the CPU is fast enough to do it.
+      \end{itemize}
    \end{itemize}
 \end{frame}
 
-\begin{frame}{Hardware specifications II}
+\begin{frame}{Hardware Specifications II}
     \begin{itemize}
-        \item LAN9512 providing: 10/100Mb Ethernet (Auto-MDIX) (RPI4 and RPI5 supports 1GbE)
-        \item 2x USB 2.0 (RPI), 4 xUSB 2.0 in (RPI2/3), 2 xUSB 2.0 + 2 xUSB 3.0 (RPI4 and RPI5)
-        \item Power: 5V DC (RPI 1-3 via micro-USB, RPI4/5 via USB-C)
-        \item DSIinterface. 15-pin surface mounted flat flex connector, providing two data lanes, one clock lane, 3.3V and GND.
-        \item HDMI connector providing type with A HDMI 1.3a out (RPI4/5 2x micro-HDMI)
+        \item \textbf{Ethernet:} RPi 1--3: 10/100 Mb/s through a USB chip (LAN9512/LAN9514);
+              RPi 3B+: Gigabit over USB 2.0 (LAN7515, about 300 Mb/s); RPi 4 and 5: real Gigabit Ethernet.
+        \item \textbf{Wireless:} Wi-Fi and Bluetooth from the RPi 3 (dual-band from the 3B+).
+        \item \textbf{USB:} 2 $\times$ USB 2.0 (RPi 1 B), 4 $\times$ USB 2.0 (RPi 2/3),
+              2 $\times$ USB 2.0 + 2 $\times$ USB 3.0 (RPi 4 and 5).
+        \item \textbf{Power:} 5 V. Micro-USB (RPi 1--3), USB-C 3 A (RPi 4), USB-C 5 A (RPi 5).
+        \item \textbf{Display:} one HDMI (RPi 1--3), two micro-HDMI with 4K (RPi 4 and 5),
+              MIPI DSI connector for flat-cable displays.
+        \item \textbf{PCIe} (RPi 5): one PCIe 2.0 lane for an NVMe disk or an AI accelerator.
+        \item \textbf{RP1} (RPi 5): an I/O chip designed by Raspberry Pi, connected to the SoC by PCIe.
+              It provides most of the I/O: USB, Ethernet, GPIO, I2C, SPI, UART, camera and display.
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Hardware specifications III}
+\begin{frame}{Hardware Specifications III}
 \begin{itemize}
-    \item Composite Video connector: RCA (RPI1)
-     \item MIPICSI-2interface. 15-pin surface mounted flat flex connector.
-     \item Audio connector: 3.5mm stereo jack (output only)
-     \item SD/MMC/SDIO memory card slot (underside) (microSD since RPI2)
-     \item 40-pin (2x20) 2.54 mm header expansion, providing: (26 on RPI1):
-         \begin{itemize}
-             \item 12 GPIOsat 3v3
-            \item 2-pin UART serial console, 3v3 TTL (debug); or 2 GPIOs at 3v3
-            \item I²C interface (3v3); or 2 GPIOs at 3v3
-            \item SPI interface (3v3); or 5 GPIOs at 3v3
-            \item 3v3, 5v and GND supply pins
-            \item ARM JTAG (if pins are reconfigured in software - on Revision1.0 boards one signal would also need to be taken from S5)
-            \item I²S interface (if pins are reconfigured in software, hardware hack may be required)
-         \end{itemize}
+    \item \textbf{Camera:} MIPI CSI-2 connector (RPi 5: two 22-pin connectors, each for a camera or a display).
+    \item \textbf{Audio:} 3.5 mm jack, output only (RPi 1--4; it also carries composite video from the B+).
+          The RPi 5 has no jack: audio through HDMI, USB or I2S.
+    \item \textbf{Storage:} SD card (micro-SD from the B+ and the RPi 2); USB boot; NVMe on the RPi 5.
+    \item \textbf{40-pin header} (26 pins on the RPi 1 A/B):
+        \begin{itemize}
+            \item up to 28 GPIOs at \textbf{3.3 V} (not 5 V tolerant: 5 V on a GPIO pin can destroy the SoC)
+            \item alternative functions: UART (serial console), I2C, SPI, I2S/PCM, PWM, JTAG
+            \item 3.3 V, 5 V and GND supply pins
+            \item pins 27--28: I2C bus for the ID EEPROM of HAT boards
+        \end{itemize}
 \end{itemize}
 \end{frame}
 
@@ -89,11 +110,12 @@
   \begin{itemize}
     \item \textbf{Operating Systems:}
     \begin{itemize}
-      \item Raspberry Pi OS (formerly Raspbian): Debian-based distribution made by Raspberry Pi. No hard disk needed: it boots from an SD card (use a fast one). Complete Linux with development tools and applications.
+      \item Raspberry Pi OS (formerly Raspbian): Debian-based distribution made by Raspberry Pi, 32 or 64-bit. No hard disk needed: it boots from an SD card (use a fast one). Complete Linux with development tools and applications.
       \item Custom embedded Linux built with Buildroot or Yocto (this course).
-      \item Ubuntu Core: Designed for IoT applications.
+      \item Ubuntu Desktop and Server; Ubuntu Core, designed for IoT devices.
     \end{itemize}
-    \item \textbf{Bare metal}
+    \item \textbf{Bare metal:} your program runs directly on the hardware, with no operating system
+          (more common on microcontrollers such as the Pico).
     \item \textbf{Software Tools:}
     \begin{itemize}
       \item GNU Compiler, linker, and debuggers for ARM processors.
@@ -112,7 +134,7 @@
       \begin{column}{0.5\textwidth}   
           \begin{itemize}
             \item Specialized computing system with specific-purpose hardware and software.
-            \item Part of a larger system with real-time constraints.
+            \item Part of a larger system, often with real-time, power or cost constraints.
             \item Examples: Router, network switch, smartphones, smartwatches, printers, gaming consoles.
           \end{itemize}
       \end{column}
@@ -173,7 +195,7 @@
 \begin{itemize}
   \item FreeRTOS
   \item Zephyr
-  \item ThreadX / Azure RTOS
+  \item Eclipse ThreadX (formerly Azure RTOS)
   \item CMSIS-RTOS V2 API
 \end{itemize}
 
@@ -218,7 +240,7 @@
 \textbf{Pros}
 \begin{itemize}
   \item Fast prototyping, lots of I/O and community support
-  \item Lower Non-Recurrent Engineering (NRE)initially
+  \item Lower Non-Recurring Engineering (NRE) cost initially
 \end{itemize}
 
 \textbf{Cons}
@@ -249,7 +271,7 @@
 \end{frame}
 
 
-\begin{frame}{Alternative \#6: SoC/SiP(System in Package) direct-to-board (full custom)}
+\begin{frame}{Alternative \#6: SoC/SiP (System in Package) direct-to-board (full custom)}
 \textbf{What it is:} place the SoC + DDR + Power management yourself
 \vspace{0.6em}
 
@@ -397,48 +419,44 @@ designed for acceleration workloads.
 
 
 
-% Embedded System Design with Raspberry Pi Slide
-\section{Designing with Raspberry Pi}
-\begin{frame}{Embedded System Design with Raspberry Pi}
-  \begin{itemize}
-    \item Use an ARM multicore platform
-    \item Use of embedded peripherals
-    \item Sensor interface using I2C
-    \item Use of Embedded Linux as Operating System
-    \item Develop applications in C/C++ with the help of Linux Kernel functionalities
-    \item Develop, debug, and deploy applications using:
-    \begin{itemize}
-        \item GNU tools
-        \item Visual Studio Code (remote development and debugging)
-    \end{itemize}
-\end{itemize}
-\end{frame}
-
-% Market Trends Slide
-
+% Market Trends Slides
 \section{Market Trends}
-\begin{frame}{Market Trends I}
+\begin{frame}{Market Trends in Embedded Linux I}
   \begin{itemize}
-    \item \centering \includegraphics[scale=0.5]{trainingmaterials/rpibasics/torizon-hw.png}.
-    \item \includegraphics[scale=0.5]{trainingmaterials/rpibasics/Montavista.png}
+    \item \textbf{Real time in the official kernel:} PREEMPT\_RT was merged in Linux 6.12 (2024)
+          for ARM64, RISC-V and x86. A real-time kernel is now a configuration option
+          (\texttt{CONFIG\_PREEMPT\_RT}), not an external patch.
+    \item \textbf{Long-term maintenance:} products live 10+ years. LTS kernels and LTS releases
+          of the build systems (this course: Buildroot 2025.02 LTS).
+    \item \textbf{Security is now a legal requirement in the EU:} Cyber Resilience Act (CRA).
+    \begin{itemize}
+      \item Since 11 September 2026: manufacturers must report actively exploited vulnerabilities
+            and severe incidents.
+      \item From 11 December 2027: the main obligations (secure by design, security updates).
+      \item Consequences: secure boot, OTA updates (SWUpdate, RAUC, Mender), list of all
+            software components and licences (SBOM; Buildroot: \texttt{make legal-info}).
+    \end{itemize}
+    \item \textbf{Traceability:} knowing exactly what is inside every image $\rightarrow$
+          configuration in git, as in this course.
   \end{itemize}
 \end{frame}
 
-
-\begin{frame}{Market Trends II}
-    \begin{itemize}
-        \item Industrial grade Linux
-        \item Powerful features to build state-of-the-art embedded solutions
-        \item Strong focus on Security with container support and services
-        \item Time-saving and cost-efficient application development
-        \item Drivers, connectivity stacks, real-time extensions, support for industrial hardware and graphical development environment
-        \item Engineers support with experience in industrial applications
-    \end{itemize}
-    \begin{itemize}
-        \item \centering \includegraphics[scale=0.15]{trainingmaterials/rpibasics/SYSGO_graphic_elinos_embedded_linux.png}
-    \end{itemize}
+\begin{frame}{Market Trends in Embedded Linux II}
+  \begin{itemize}
+    \item \textbf{Commercial embedded Linux platforms}: the vendor maintains the BSP, the security
+          updates and the update service, and gives support (Toradex Torizon, MontaVista,
+          SYSGO ELinOS, Wind River Linux).
+    \item \textbf{Containers on the device} (Docker, Podman): update the application without
+          rebuilding the whole system.
+    \item \textbf{Rust} in the kernel (since Linux 6.1) and in user space: memory-safe drivers and applications.
+    \item \textbf{RISC-V} SoCs running Linux, next to Arm.
+    \item \textbf{AI and DSP engines} in the SoC (see the next section).
+  \end{itemize}
+  \vspace{2mm}
+  \centering
+  \includegraphics[height=2.2cm]{trainingmaterials/rpibasics/torizon-hw.png}\hspace{5mm}
+  \includegraphics[height=2.2cm]{trainingmaterials/rpibasics/Montavista.png}
 \end{frame}
-
 
 % ======================================================================
 % Embedded Linux beyond the Raspberry Pi: SoC, SoC-FPGA/ACAP, AI at the edge
@@ -687,12 +705,29 @@ designed for acceleration workloads.
   \textbf{cross-compiling, a build system, the device tree, drivers and git}.
 \end{frame}
 
+% Embedded System Design with Raspberry Pi Slide
+\section{Designing with Raspberry Pi}
+\begin{frame}{Embedded System Design with Raspberry Pi}
+  \begin{itemize}
+    \item Use an ARM multicore platform
+    \item Use of embedded peripherals
+    \item Sensor interface using I2C
+    \item Use of Embedded Linux as Operating System
+    \item Develop applications in C/C++ with the help of Linux Kernel functionalities
+    \item Develop, debug, and deploy applications using:
+    \begin{itemize}
+        \item GNU tools
+        \item Visual Studio Code (remote development and debugging)
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
 % Student Research Slide
 \section{Student Research}
 \begin{frame}{Student Research Topics I}
- Research about these questions and prepare a report (you have to submit it to moodle)
+ Research these questions and write the answers in a file in your repository (for example \texttt{docs/research.md}); commit and push it.
  \begin{itemize}
-    \item What is the architecture of the Raspberry Pi 4 Model B+ core? Is it a 32-bit or 64-bit core?
+    \item What is the architecture of the Raspberry Pi 4 Model B core? Is it a 32-bit or 64-bit core?
     \item What is bare-metal programming?
     \item What software tools are required for bare-metal programming?
     \item What are the advantages/disadvantages of using bare metal programming vs. operating system programming?
