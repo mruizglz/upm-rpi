@@ -2,17 +2,17 @@
 \section{Basic Information}
 \begin{frame}{Basic Information}
   \begin{itemize}
-    \item \textbf{Semester:} 6th
-    \item \textbf{Credits:} 4.5 ECTS (121.5 hours total)
+    \item \textbf{Semester:} 6th (spring semester 2026/27)
+    \item \textbf{Classes:} Wednesdays, 8:30--11:30, from 17 February to 26 May 2027
+    \item \textbf{Credits:} 4.5 ECTS = 121.5 hours of total workload
     \begin{itemize}
-      \item 39 class hours (contact hours)
-      \item A minimum of 39 homework hours
-      \item 78 hours total workload
+      \item 36 class hours: 12 sessions of 3 hours (lectures and laboratory)
+      \item 85.5 hours of independent work (preparation, lab work, report and presentations)
     \end{itemize}
     \item \textbf{Instructors:}
     \begin{itemize}
       \item Professor: Mariano Ruiz (\href{mailto:mariano.ruiz@upm.es}{mariano.ruiz@upm.es})
-      \item Assistant: Alejandro Piñas (\href{mailto:a.pinas@alumnos.upm.es}{a.pinas@alumnos.upm.es})
+      \item Assistant: \textcolor{red}{to be confirmed}
     \end{itemize}
   \end{itemize}
 \end{frame}
@@ -21,22 +21,22 @@
 
 \begin{frame}{Course Language}
   \begin{itemize}
-    \item \textcolor{red}{The course will be taught in \textbf{English}}.
-    \item Designed for students in undergraduate programs:
+    \item \textcolor{red}{The course is taught in \textbf{English}}.
+    \item Designed for students of the undergraduate programmes in:
     \begin{itemize}
       \item Electronics
       \item Telematics or computer science
-      \item Telecommunication Systems Degree
+      \item Telecommunication Systems
       \item Sound and Image
       \item International and mobility students
     \end{itemize}
-    \item Communication (lectures, reports, questions/answers, exams) will be in English.
+    \item All communication (lectures, reports, questions and answers, exams) is in English.
     \item \textbf{Helpful tools:}
     \begin{itemize}
       \item Grammarly (writing assistant)
       \item ELSA Speak (pronunciation practice)
-      \item Lingoes, WordReference, Google Translate, Deep Translate (use with care)
-      \item AI tools....
+      \item WordReference, DeepL, Google Translate (use them with care)
+      \item AI assistants: allowed, but see the \emph{Course Rules} on how to declare their use
     \end{itemize}
   \end{itemize}
 \end{frame}
@@ -45,12 +45,13 @@
 
 \begin{frame}{Main Objectives}
   \begin{itemize}
-    \item Identify and understand Raspberry Pi hardware and software.
-    \item Build and deploy an embedded Linux distribution using Buildroot.
-    \item Develop Linux applications using Eclipse (cross-compiling, linking, remote debugging).
-    \item Integrate sensors into the embedded system.
+    \item Identify and understand the Raspberry Pi hardware and software.
+    \item Work with Linux on a host PC: terminal, editors, permissions, tools.
+    \item Integrate I2C sensors (accelerometer and colour sensor) in C/C++ programs.
+    \item Build and deploy an embedded Linux system with Buildroot.
+    \item Develop applications with Visual Studio Code: cross-compiling and remote debugging.
     \item Understand the basic concepts and elements of the IoT model.
-    \item Use Git for collaborative project development.
+    \item Use git to keep every step traceable, and to work as a team.
   \end{itemize}
 \end{frame}
 
@@ -59,7 +60,7 @@
 \begin{frame}{Requirements (not mandatory but recommended)}
   \begin{itemize}
     \item Programming in C/C++ (\href{https://web.stanford.edu/class/cs107/}{Stanford CS107}).
-    \item Basic Linux command usage.
+    \item Basic Linux command usage (reviewed in the first session, Lab 0).
     \item Basic electronic skills (digital signals, waveforms).
     \item Office suite proficiency (documents, slides).
   \end{itemize}
@@ -68,54 +69,74 @@
 % Methodology Slide
 \section{ECTS Methodology}
 \begin{frame}{ECTS Methodology}
-  \begin{columns}
-    \begin{column}{0.5\textwidth}
-      \begin{itemize}
-        \item \textbf{Class hours (39):}
-        \begin{itemize}
-          \item Lectures
-          \item Laboratory work
-          \item Presentations (assessment)
-        \end{itemize}
-        \item \textbf{Student workload (39 hours):}
-        \begin{itemize}
-          \item Software installation
-          \item Reading and comprehension
-          \item Laboratory preparation
-          \item Writing reports (logbook) and presentations
-        \end{itemize}
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.5\textwidth}
-      \includegraphics[height=5cm]{trainingmaterials/presentation/semester.png}  
-    \end{column}
-   \end{columns}
+  \begin{itemize}
+    \item \textbf{Class hours (36): 12 sessions of 3 hours}
+    \begin{itemize}
+      \item Short lectures that introduce each lab
+      \item Laboratory work, in pairs, with the Raspberry Pi kit
+      \item Written exam and project presentations (assessment)
+    \end{itemize}
+    \item \textbf{Independent work (85.5 hours):}
+    \begin{itemize}
+      \item Software installation and preparation of each lab (read the documentation before the session)
+      \item Finishing the lab work started in class
+      \item Keeping your repository up to date: code, configuration, lab log
+      \item Writing the report and preparing the presentations
+    \end{itemize}
+    \item Every lab ends with a \textbf{git tag} in your repository (\texttt{lab0} \ldots{} \texttt{lab6}):
+      your progress is always visible and traceable.
+  \end{itemize}
 \end{frame}
 
 % Course Contents Slide
 \section{Course Organization}
 \begin{frame}{Course Contents}
   \begin{enumerate}
-    \item \textbf{Unit 1: Raspberry Pi Hardware and Software Architecture}
+    \item \textbf{Unit 1: Raspberry Pi hardware and software}
     \begin{itemize}
-      \item Installing Raspberry Pi OS
-      \item Basic Linux Usage (Ubuntu)
-      \item Basic Git tutorial
-      \item Sensor integration
+      \item Lab 0: Ubuntu, the terminal and git; your course repository
+      \item Lab 1: Raspberry Pi OS, remote development with VS Code, I2C sensors
+            (MPU-6000 accelerometer, TCS34725 colour sensor)
     \end{itemize}
-    \item \textbf{Unit 2: Embedded Linux Applications}
+    \item \textbf{Unit 2: Embedded Linux with Buildroot}
     \begin{itemize}
-      \item Concepts of embedded Linux
-      \item Using Buildroot for application development
-      \item Remote development with Eclipse
+      \item Lab 2: configure and build the system, boot it with the serial console
+      \item Lab 3: configuration in git, Ethernet and Wi-Fi, traceability
+      \item Lab 4: cross-compiling and remote debugging with VS Code and \texttt{gdbserver}
+      \item Lab 5: package your application; Lab 6: kernel configuration
     \end{itemize}
-    \item \textbf{Unit 3: IoT Application Development with Raspberry Pi}
+    \item \textbf{Unit 3: IoT application with Raspberry Pi}
+    \begin{itemize}
+      \item UDP client and server, sensor data and statistics, ThingsBoard (optional)
+    \end{itemize}
   \end{enumerate}
 \end{frame}
 
-\begin{frame}{Course Schedule}
-    \centering
-    \includegraphics[scale=0.25]{trainingmaterials/presentation/schedule.png}
+\newcommand{\noclass}[2]{\textcolor{gray}{---} & \textcolor{gray}{#1} & \textcolor{gray}{\textit{No class: #2}} \\}
+\begin{frame}{Course Schedule (Wednesdays, 8:30--11:30)}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{@{}c l p{0.72\textwidth}@{}}
+    \textbf{S.} & \textbf{Date} & \textbf{Contents} \\ \hline
+    1  & 17 Feb & Course presentation. Lab 0: Ubuntu, terminal and git; your repository \\
+    2  & 24 Feb & Lab 1: Raspberry Pi OS, SSH and serial console, VS Code Remote-SSH, C/C++ and \texttt{make} \\
+    3  & 3 Mar  & Lab 1: the I2C bus; MPU-6000 accelerometer \\
+    4  & 10 Mar & Lab 1: TCS34725 colour sensor; git branches and collaboration \\
+    \noclass{17 Mar}{Semana UPM-Conecta/ATHENS}
+    \noclass{24 Mar}{Easter}
+    \noclass{31 Mar}{Tuesday timetable}
+    5  & 7 Apr  & Lab 2: embedded Linux; Buildroot configuration in git; first build \\
+    6  & 14 Apr & Lab 2: SD card, boot and serial console. Lab 3: Ethernet \\
+    7  & 21 Apr & Lab 3: Wi-Fi, root filesystem overlay, traceability of the image \\
+    8  & 28 Apr & Lab 4: cross-compiling and remote debugging (VS Code, \texttt{gdbserver}) \\
+    9  & 5 May  & Lab 5: package your application. Lab 6: kernel configuration \\
+    10 & 12 May & IoT application: UDP client and server, sensor data \\
+    11 & 19 May & IoT application: statistics; ThingsBoard (optional) \\
+    12 & 26 May & Project work and presentations \\
+  \end{tabular}
+
+  \vspace{2mm}
+  \textcolor{red}{Dates of the written exam and of the project presentations: to be confirmed.}
 \end{frame}
 
 \begin{frame}{Course assessment}
@@ -124,8 +145,9 @@
     \begin{itemize}
         \item Written exam (30\%)
         \item Presentation of Project 2 (10\%)
-        \item Project 3 presentation and verification. Logbook and code (github/gitlab/etc) assessment  (60\%). Repo contributions from the two members.
+        \item Project 3 presentation and verification. Logbook and code (github/gitlab/etc) assessment (60\%). Repo contributions from the two members.
         \item Any block assessment requires a minimum of 40 out of 100.
+        \item \textcolor{red}{Dates: to be confirmed.}
     \end{itemize}
 \end{frame}
 
@@ -135,19 +157,20 @@
   \begin{itemize}
     \item \textbf{Equipment:}
     \begin{itemize}
-      \item Raspberry Pi kit (board, power supply, case, sensors, WiFi dongle).
-      \item Desktop computer.
+      \item Raspberry Pi 4 kit: board, power supply, case, microSD card, USB-TTL serial cable.
+      \item Breadboard, jumper wires, MPU-6000 accelerometer, TCS34725 colour sensor.
+      \item Lab PC with Ubuntu 24.04 LTS (or the Ubuntu virtual machine).
     \end{itemize}
     \item \textbf{Software:}
     \begin{itemize}
-      \item Ubuntu, Buildroot, Raspbian, Eclipse.
+      \item Ubuntu 24.04 LTS, Raspberry Pi OS, Buildroot 2025.02.20 LTS.
+      \item Visual Studio Code, git and GitHub, PuTTY.
     \end{itemize}
-    \item \textbf{Moodle Platform:}
+    \item \textbf{Documentation:}
     \begin{itemize}
-      \item Lecture slides
-      \item Project documentation
-      \item Additional reading materials
-      \item Open source material (github.com/mruizglz)
+      \item Course documentation (web and PDF): \url{https://mruizglz.github.io/rpi-buildroot-lab/}
+      \item Template of your repository: \url{https://github.com/mruizglz/rpi-student-template}
+      \item Moodle: slides, news and the forum for questions and problems
     \end{itemize}
   \end{itemize}
 \end{frame}
@@ -176,34 +199,37 @@
 % References Slide
 \begin{frame}{References}
   \begin{itemize}
-    \item \textit{The Official Raspberry Pi Beginner’s Guide (5th Edition)} by Gareth Halfacree.
-    \item \textit{Mastering Embedded Linux Programming (2nd Edition)} by Chris Simmonds.
-    \item \textit{Pro Git (2nd Edition)} by Scott Chacon and Ben Straub.
-    \item \textit{An Introduction to C \\ GUI Programming (2nd Edition)} by Simon Long.
+    \item G. Halfacree. \textit{The Official Raspberry Pi Beginner's Guide}, 6th edition. Raspberry Pi Press, 2025.
+    \item F. Vasquez, C. Simmonds. \textit{Mastering Embedded Linux Development}, 4th edition. Packt, 2025.
+    \item S. Chacon, B. Straub. \textit{Pro Git}, 2nd edition. Apress. Free online: \url{https://git-scm.com/book}
+    \item S. Long. \textit{An Introduction to C \& GUI Programming}, 2nd edition. Raspberry Pi Press.
+    \item \textit{The Buildroot user manual}: \url{https://buildroot.org/downloads/manual/manual.html}
+    \item Bootlin. \textit{Buildroot system development training} (free slides and labs): \url{https://bootlin.com/training/buildroot/}
   \end{itemize}
 \end{frame}
 
 \begin{frame}{Course Rules}
 \begin{itemize}
-    \item Attend lectures and Labs. 
-    \item Each week, you must report the activities completed in the previous week and those scheduled for the current week. There is a mandatory lab notebook on Moodle. This notebook will be submitted at the end of the course.
-    \item The use of mobile phones is prohibited for: 
+    \item Attend lectures and labs, and read the documentation of each lab before the session.
+    \item \textbf{Lab log:} keep \texttt{LABLOG.md} in your repository up to date in every session
+      (what you did, what failed, how you fixed it). Commit and push at the end of each session.
+    \item The use of mobile phones is prohibited for:
     \begin{itemize}
         \item Taking pictures,
-        \item Sending/receiving/checking messages from social networks and non-academic emails
+        \item Sending/receiving/checking messages from social networks and non-academic emails.
     \end{itemize}
-    \item Code authoring:
+    \item \textbf{Code authoring:} state the origin of every piece of code:
     \begin{itemize}
-        \item You
-        \item Adapted (state the lines that are copied and the changes you have made)
-        \item Copied from the internet/AI-tools (add the source URL, the source)
-        \item Copied from your classmates (add their names)
+        \item Written by you,
+        \item Adapted (state the lines that are copied and the changes you have made),
+        \item Copied from the internet or generated with AI tools (add the source URL or the tool and the prompt),
+        \item Copied from your classmates (add their names).
     \end{itemize}
-    \item Error reporting:
+    \item \textbf{Error reporting:}
     \begin{itemize}
-        \item Use Moodle, there is a specific forum for this
-        \item Use correct (formal) language; respect the instructors and your classmates
-        \item Provide enough information (and even files) to reproduce your problem
+        \item Use the forum on Moodle,
+        \item Use correct (formal) language; respect the instructors and your classmates,
+        \item Provide enough information (commands, messages, files, the commit of your repository) to reproduce your problem.
     \end{itemize}
 \end{itemize}
 \end{frame}
