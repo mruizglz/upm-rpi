@@ -61,6 +61,7 @@ latexmk -pdf -shell-escape UPMRPI-Presentation.tex
   calls Pygments.
 - Replace `UPMRPI-Presentation.tex` with the presentation you want to build.
 - Remove the auxiliary files with `latexmk -c` (or `latexmk -C` to remove the PDF too).
+  The `.gitignore` already keeps them, and the PDFs, out of git.
 
 ## Editing the slides
 
@@ -71,21 +72,27 @@ latexmk -pdf -shell-escape UPMRPI-Presentation.tex
 - **New presentation**:
   1. create `trainingmaterials/<folder>/<name>.tex` with the frames and put its images
      in the same folder;
-  2. copy one of the `UPMRPI-*.tex` files as `UPMRPI-<name>.tex` and change its `\input`;
-  3. add the compilation, the artifact and the release asset of the new PDF to
-     `.github/workflows/latex.yml`.
+  2. copy one of the `UPMRPI-*.tex` files as `UPMRPI-<name>.tex` and change its `\input`.
+
+  The CI builds and publishes every `UPMRPI-*.tex` file of the root folder, so the
+  workflow does not need any change.
 - **Course data that changes every year** (dates, schedule, assistant, assessment
   dates) is in `trainingmaterials/presentation/presentation.tex` and in the
   `\date` of `common/common.tex`.
 
 ## Continuous integration
 
-The workflow `.github/workflows/latex.yml` runs on every push and pull request to
-`main` (and manually from the *Actions* tab). It:
+The workflow `.github/workflows/latex.yml` builds every `UPMRPI-*.tex` file with
+`latexmk -pdf -shell-escape` on Ubuntu 24.04. The build stops at the first LaTeX error.
 
-1. compiles the six presentations with `latexmk -pdf -shell-escape`;
-2. uploads each PDF as a build artifact;
-3. deletes the previous release `1.0` and creates it again with the new PDFs.
+| Event | Build | Artifact `slides` | Release `1.0` |
+|---|---|---|---|
+| Push to `main` | yes | yes | replaced with the new PDFs |
+| Manual run (*Actions* tab) | yes | yes | replaced with the new PDFs |
+| Pull request to `main` | yes | yes | not changed |
+
+A pull request only checks that the slides compile; the published PDFs change
+only when the pull request is merged.
 
 ## Author
 

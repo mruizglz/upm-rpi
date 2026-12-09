@@ -1,207 +1,60 @@
-# This is a basic workflow to help you get started with Actions
+# Build the slides and publish them in the release "1.0".
+#
+# - push to main / manual run: build all the presentations and replace the
+#   PDFs of the release 1.0.
+# - pull request to main: only build, to check that nothing is broken.
+#   Pull requests never change the release.
 
-name: CI
+name: Build slides
 
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
-jobs:
-  # This workflow contains a single job called "build"
-  build:
-    # The type of runner that the job will run on
-    runs-on: ubuntu-latest
+permissions:
+  contents: write          # needed to create the release
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
+concurrency:               # one build at a time; a new push cancels the old one
+  group: slides-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
 
-      - name: Install Pygments
-        run: pip install Pygments
-        
-      - name: LaTeX compilation I
-        # You may pin to the exact commit or the version.
-        # uses: dante-ev/latex-action@49cf7cb5f79e7b2006dbdffea85e02bec0b6244b
-        uses: dante-ev/latex-action@2021-A
-        with:
-          # The root LaTeX file to be compiled
-          root_file: UPMRPI-Presentation.tex
-          args: -pdf -shell-escape -f
-          # The working directory for the latex compiler to be invoked
-          working_directory: .
-          
-      - name: LaTeX compilation II
-        # You may pin to the exact commit or the version.
-        # uses: dante-ev/latex-action@49cf7cb5f79e7b2006dbdffea85e02bec0b6244b
-        uses: dante-ev/latex-action@2021-A
-        with:
-          # The root LaTeX file to be compiled
-          root_file: UPMRPI-Introduction.tex
-          args: -pdf -shell-escape -f
-          # The working directory for the latex compiler to be invoked
-          working_directory: .   
+      - name: Install LaTeX and Pygments
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y latexmk texlive-latex-extra python3-pygments
 
-      - name: LaTeX compilation III
-        # You may pin to the exact commit or the version.
-        # uses: dante-ev/latex-action@49cf7cb5f79e7b2006dbdffea85e02bec0b6244b
-        uses: dante-ev/latex-action@2021-A
+      # Every UPMRPI-*.tex file in the root folder is a presentation.
+      # A new presentation is built and published with no change here.
+      - name: Build the presentations
+        run: |
+          for f in UPMRPI-*.tex; do
+            echo "::group::$f"
+            latexmk -pdf -shell-escape -interaction=nonstopmode -halt-on-error "$f"
+            echo "::endgroup::"
+          done
+
+      - name: Upload the PDFs as a build artifact
+        uses: actions/upload-artifact@v4
         with:
-          # The root LaTeX file to be compiled
-          root_file: UPMRPI-git-I.tex
-          args: -pdf -shell-escape -f
-          # The working directory for the latex compiler to be invoked
-          working_directory: .  
+          name: slides
+          path: UPMRPI-*.pdf
 
-      - name: LaTeX compilation IV
-        # You may pin to the exact commit or the version.
-        # uses: dante-ev/latex-action@49cf7cb5f79e7b2006dbdffea85e02bec0b6244b
-        uses: dante-ev/latex-action@2021-A
-        with:
-          # The root LaTeX file to be compiled
-          root_file: UPMRPI-git-collaborative.tex
-          args: -pdf -shell-escape -f
-          # The working directory for the latex compiler to be invoked
-          working_directory: .
-
-      - name: LaTeX compilation V
-        # You may pin to the exact commit or the version.
-        # uses: dante-ev/latex-action@49cf7cb5f79e7b2006dbdffea85e02bec0b6244b
-        uses: dante-ev/latex-action@2021-A
-        with:
-          # The root LaTeX file to be compiled
-          root_file: UPMRPI-i2c.tex
-          args: -pdf -shell-escape -f
-          # The working directory for the latex compiler to be invoked
-          working_directory: .
-
-      - name: LaTeX compilation VI
-        # You may pin to the exact commit or the version.
-        # uses: dante-ev/latex-action@49cf7cb5f79e7b2006dbdffea85e02bec0b6244b
-        uses: dante-ev/latex-action@2021-A
-        with:
-          # The root LaTeX file to be compiled
-          root_file: UPMRPI-project2-iot.tex
-          args: -pdf -shell-escape -f
-          # The working directory for the latex compiler to be invoked
-          working_directory: .
-
-          
-      - uses: actions/upload-artifact@v4
-        with:
-          name: UPMRPI-Presentation.pdf
-          path: UPMRPI-Presentation.pdf
-          
-      - uses: actions/upload-artifact@v4 
-        with:
-          name: UPMRPI-Introduction.pdf
-          path: UPMRPI-Introduction.pdf
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: UPMRPI-git-I.pdf
-          path: UPMRPI-git-I.pdf
-          
-      - uses: actions/upload-artifact@v4 
-        with:
-          name: UPMRPI-git-collaborative.pdf
-          path: UPMRPI-git-collaborative.pdf
-
-
-      - uses: actions/upload-artifact@v4 
-        with:
-          name: UPMRPI-i2c.pdf
-          path: UPMRPI-i2c.pdf
-
-      - uses: actions/upload-artifact@v4 
-        with:
-          name: UPMRPI-project2-iot.pdf
-          path: UPMRPI-project2-iot.pdf
-          
-      - name: Delete Release
-        run:
-           gh release delete 1 --cleanup-tag --yes
-          
-        env: 
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   
-           
-      - name: Create Release 
-        id: create_release 
-        uses: actions/create-release@v1 
-        with: 
-             tag_name: 1.0 
-             release_name: 1.0
-             draft: false 
-             prerelease: false 
-             body: | 
-                Release notes for 1.0: This presentation always contains the last version of the slides
-        env: 
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}        
-           
-      - name: Upload Release Asset I
-        uses: actions/upload-release-asset@v1 
-        with: 
-          upload_url: ${{ steps.create_release.outputs.upload_url }} 
-          asset_path: UPMRPI-Introduction.pdf 
-          asset_name: UPMRPI-Introduction.pdf 
-          asset_content_type: application/pdf
-        env: 
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-           
-      - name: Upload Release Asset II
-        uses: actions/upload-release-asset@v1 
-        with: 
-          upload_url: ${{ steps.create_release.outputs.upload_url }} 
-          asset_path: UPMRPI-Presentation.pdf 
-          asset_name: UPMRPI-Presentation.pdf 
-          asset_content_type: application/pdf
-        env: 
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Upload Release Asset III
-        uses: actions/upload-release-asset@v1 
-        with: 
-          upload_url: ${{ steps.create_release.outputs.upload_url }} 
-          asset_path: UPMRPI-git-I.pdf 
-          asset_name: UPMRPI-git-I.pdf 
-          asset_content_type: application/pdf
-        env: 
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Upload Release Asset IV
-        uses: actions/upload-release-asset@v1 
-        with: 
-          upload_url: ${{ steps.create_release.outputs.upload_url }} 
-          asset_path: UPMRPI-git-collaborative.pdf 
-          asset_name: UPMRPI-git-collaborative.pdf 
-          asset_content_type: application/pdf
-        env: 
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-           
-      - name: Upload Release Asset V
-        uses: actions/upload-release-asset@v1 
-        with: 
-          upload_url: ${{ steps.create_release.outputs.upload_url }} 
-          asset_path: UPMRPI-i2c.pdf 
-          asset_name: UPMRPI-i2c.pdf 
-          asset_content_type: application/pdf
-        env: 
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Upload Release Asset V
-        uses: actions/upload-release-asset@v1 
-        with: 
-          upload_url: ${{ steps.create_release.outputs.upload_url }} 
-          asset_path: UPMRPI-project2-iot.pdf 
-          asset_name: UPMRPI-project2-iot.pdf 
-          asset_content_type: application/pdf
-        env: 
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish the release 1.0
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete 1.0 --cleanup-tag --yes || true
+          gh release create 1.0 UPMRPI-*.pdf \
+            --title "1.0" \
+            --notes "Latest version of the slides, built from commit ${GITHUB_SHA::7}."

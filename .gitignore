@@ -1,0 +1,29 @@
+# LaTeX / latexmk build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# minted (code listings) and svg packages
+_minted*/
+*.pyg
+svg-inkscape/
+
+# The PDFs of the presentations are built by the CI and published in the release
+/UPMRPI-*.pdf
+
+# Editors and operating systems
+.vscode/
+*~
+.DS_Store
+Thumbs.db
