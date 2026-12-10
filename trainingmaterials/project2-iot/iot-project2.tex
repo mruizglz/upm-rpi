@@ -109,6 +109,47 @@
      A newer edition (2025) was published in March 2026.}
 \end{frame}
 
+\section{TCS34725 Colour Sensor}
+\begin{frame}{TCS34725 Colour Sensor}
+    \begin{itemize}
+        \item RGB and clear light sensor with an I2C interface, address \texttt{0x29}.
+        \item Four photodiodes with filters (red, green, blue, clear) and four 16-bit ADCs.
+        \item IR-blocking filter; programmable integration time and gain.
+        \item \textbf{Command byte}: every access first writes a command byte:
+        \begin{itemize}
+            \item bit 7 = 1 (\texttt{0x80}) + the register address in the low bits;
+            \item \texttt{0xA0} (= \texttt{0x80} + auto-increment) to read several registers in a row.
+            \item Example: register ID (\texttt{0x12}) is read with the command \texttt{0x92}.
+        \end{itemize}
+        \item Same bus as the MPU-6000: both sensors share SDA, SCL, 3.3 V and GND,
+              each one with its own address (\texttt{i2cdetect -y 1} shows \texttt{29} and \texttt{68}).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{TCS34725: Basic Registers}
+    \footnotesize
+    \begin{tabular}{@{}llp{0.5\textwidth}@{}}
+        \textbf{Register} & \textbf{Address} & \textbf{Use} \\ \hline
+        ENABLE & \texttt{0x00} & \texttt{0x01} = PON (power on); \texttt{0x03} = PON + AEN (ADCs on) \\
+        ATIME & \texttt{0x01} & integration time = (256 $-$ ATIME) $\times$ 2.4 ms \\
+        CONTROL & \texttt{0x0F} & gain: \texttt{0x00} = 1$\times$, \texttt{0x01} = 4$\times$, \texttt{0x02} = 16$\times$, \texttt{0x03} = 60$\times$ \\
+        ID & \texttt{0x12} & \texttt{0x44} for the TCS34725: checks the communication \\
+        STATUS & \texttt{0x13} & bit 0 (AVALID) = 1 when a new measurement is ready \\
+        CDATAL \ldots{} BDATAH & \texttt{0x14}--\texttt{0x1B} & clear, red, green, blue: 2 bytes each, \textbf{low byte first} \\
+    \end{tabular}
+
+    \vspace{3mm}
+    \small
+    \begin{enumerate}
+        \item Write ENABLE = \texttt{0x01}, wait 3 ms, write ENABLE = \texttt{0x03}; set ATIME and CONTROL.
+        \item Wait for one integration time (or until AVALID = 1).
+        \item Write the command \texttt{0xB4} (\texttt{0xA0} + \texttt{0x14}) and read 8 bytes.
+        \item Join the bytes: \texttt{uint16\_t r = b[2] | (b[3] << 8);}\quad
+              Maximum count = min(65535, (256 $-$ ATIME) $\times$ 1024).
+    \end{enumerate}
+\end{frame}
+
+
 \section{UDP/IP}
 \begin{frame}{UDP/IP}
     \begin{columns}
@@ -279,7 +320,8 @@ mosquitto_pub -d -q 1 -h <host_ip> -p 1883 \
               marked with a tag
         \item Buildroot configuration of the system used, in your repository
         \item Optional part (in case you complete it)
-        \item Presentation: the LaTeX slides of your repository (\texttt{latex/slides.tex})
+        \item Report (\texttt{docs/}) and presentation (\texttt{slides/}) of your repository,
+              written with Sphinx; their PDFs are built by GitHub Actions in the release of the tag
         \item \textcolor{red}{Due date, oral presentation and demo: to be confirmed}
     \end{itemize}
 \end{frame}

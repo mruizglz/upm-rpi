@@ -87,9 +87,9 @@
           $\rightarrow$ Add people}, with the GitHub users given in class.
   \end{enumerate}
   \vspace{2mm}
-  The template already contains the folders of the course (\texttt{buildroot/},
-  \texttt{br2-external/}, \texttt{src/}, \texttt{latex/}), the \texttt{.gitignore} and
-  \texttt{LABLOG.md}.
+  The template already contains the folders of the course: \texttt{buildroot/},
+  \texttt{br2-external/}, \texttt{src/}, \texttt{docs/} (lab log and report),
+  \texttt{slides/} (presentation) and the \texttt{.gitignore}.
 \end{frame}
 
 % Slide: Setting Up a Workspace
@@ -149,8 +149,8 @@ git clone --recurse-submodules git@github.com:<user>/<repo>.git
 \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
 git status            # what has changed?
 git diff              # show the changes
-git add LABLOG.md     # select changes
-git commit -m "lab0: first entry"
+git add docs/lablog.rst   # select changes
+git commit -m "lablog: first entry"
 git push              # upload to GitHub
 git log --oneline     # history
 git pull              # download changes
@@ -170,16 +170,39 @@ git pull              # download changes
   \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Lab Log and Tags}
+\begin{frame}[fragile]{Lab Log, Report and Slides (Sphinx)}
   \begin{itemize}
-    \item \textbf{\texttt{LABLOG.md}}: write in every session what you did, what failed and
-          how you fixed it. Commit it with your code.
+    \item Written in reStructuredText (\texttt{.rst}) and built with \textbf{Sphinx}, like the
+          course documentation:
+          \begin{itemize}
+            \item \texttt{docs/lablog.rst}: your \textbf{lab log}. Write in it at the end of
+                  \textbf{every} session: what you did, what failed, how you fixed it.
+            \item \texttt{docs/report/}: the \textbf{report} (PDF). \texttt{slides/}: the
+                  \textbf{presentation} (reveal.js, shown in the browser).
+            \item \texttt{docs/project.py}: your name, group, title and repository.
+          \end{itemize}
+  \end{itemize}
+\begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
+sudo apt install python3-venv                          # once
+python3 -m venv .venv                                  # once
+source .venv/bin/activate                              # in every new terminal
+pip install -r requirements.txt                        # once
+sphinx-build -b html docs docs/_build/html             # log and report
+sphinx-build -b revealjs slides slides/_build/revealjs # slides
+\end{minted}
+  \begin{itemize}
+    \item GitHub Actions builds the PDFs of the report and the slides for every tag.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Tags}
+  \begin{itemize}
     \item \textbf{Tags} name an important commit. When a lab works, tag it and upload the tag:
 \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{bash}
 git tag lab0
 git push origin lab0
 \end{minted}
-    \item The instructors review your work at the tags \texttt{lab0} \ldots{} \texttt{lab6}.
+    \item The instructors review your work at the tags \texttt{lab0} \ldots{} \texttt{lab4}.
     \item The images you build show their version (for example \texttt{lab1-1-g1a2b3c4}):
           from an image you can always go back to the exact commit.
   \end{itemize}
@@ -192,7 +215,9 @@ git push origin lab0
     \item Create your repository from the template and give access to the instructors.
     \item Configure git, create your SSH key, add it to GitHub and test it with
           \texttt{ssh -T git@github.com}; then clone your repository.
-    \item Write your first entry in \texttt{LABLOG.md}; commit, push and tag it as \texttt{lab0}.
+    \item Install Sphinx (\texttt{requirements.txt}), write your details in \texttt{docs/project.py}
+          and your first entry in \texttt{docs/lablog.rst}; build the HTML and check it.
+          Commit, push and tag it as \texttt{lab0}.
     \item Check the changes on the GitHub web page (commits, history, tags).
     \item Clone the repository in a second place (another PC or the virtual machine),
           commit a change there, and get it in the first clone with \texttt{git pull}.

@@ -6,8 +6,8 @@
     \item \textbf{Classes:} Wednesdays, 8:30--11:30, from 17 February to 26 May 2027
     \item \textbf{Credits:} 4.5 ECTS = 121.5 hours of total workload
     \begin{itemize}
-      \item 36 class hours: 12 sessions of 3 hours (lectures and laboratory)
-      \item 85.5 hours of independent work (preparation, lab work, report and presentations)
+      \item 39 class hours: 13 sessions of 3 hours (lectures, laboratory and assessment)
+      \item 82.5 hours of independent work (preparation, lab work, report and presentations)
     \end{itemize}
     \item \textbf{Instructors:}
     \begin{itemize}
@@ -70,20 +70,20 @@
 \section{ECTS Methodology}
 \begin{frame}{ECTS Methodology}
   \begin{itemize}
-    \item \textbf{Class hours (36): 12 sessions of 3 hours}
+    \item \textbf{Class hours (39): 13 sessions of 3 hours}
     \begin{itemize}
       \item Short lectures that introduce each lab
       \item Laboratory work, in pairs, with the Raspberry Pi kit
-      \item Written exam and project presentations (assessment)
+      \item Project verification, written exam and public presentations (assessment)
     \end{itemize}
-    \item \textbf{Independent work (85.5 hours):}
+    \item \textbf{Independent work (82.5 hours):}
     \begin{itemize}
       \item Software installation and preparation of each lab (read the documentation before the session)
       \item Finishing the lab work started in class
       \item Keeping your repository up to date: code, configuration, lab log
       \item Writing the report and preparing the presentations
     \end{itemize}
-    \item Every lab ends with a \textbf{git tag} in your repository (\texttt{lab0} \ldots{} \texttt{lab6}):
+    \item Every lab ends with a \textbf{git tag} in your repository (\texttt{lab0} \ldots{} \texttt{lab4}):
       your progress is always visible and traceable.
   \end{itemize}
 \end{frame}
@@ -92,63 +92,73 @@
 \section{Course Organization}
 \begin{frame}{Course Contents}
   \begin{enumerate}
-    \item \textbf{Unit 1: Raspberry Pi hardware and software}
+    \item \textbf{Part 1: Raspberry Pi and sensors} (sessions 1--3)
     \begin{itemize}
-      \item Lab 0: Ubuntu, the terminal and git; your course repository
-      \item Lab 1: Raspberry Pi OS, remote development with VS Code, I2C sensors
-            (MPU-6000 accelerometer, TCS34725 colour sensor)
+      \item Lab 0: Ubuntu, the terminal and git; your course repository; lab log
+      \item Lab 1: Raspberry Pi OS, remote development with VS Code, git branches,
+            I2C and the MPU-6000 accelerometer (Project I)
     \end{itemize}
-    \item \textbf{Unit 2: Embedded Linux with Buildroot}
+    \item \textbf{Part 2: Embedded Linux with Buildroot} (sessions 4--7)
     \begin{itemize}
       \item Lab 2: configure and build the system, boot it with the serial console
-      \item Lab 3: configuration in git, Ethernet and Wi-Fi, traceability
+      \item Lab 3: Ethernet and Wi-Fi, root filesystem overlay, kernel configuration, traceability
       \item Lab 4: cross-compiling and remote debugging with VS Code and \texttt{gdbserver}
-      \item Lab 5: package your application; Lab 6: kernel configuration
+      \item Project work verification and presentations (Project II)
     \end{itemize}
-    \item \textbf{Unit 3: IoT application with Raspberry Pi}
+    \item \textbf{Part 3: IoT application} (sessions 8--13)
     \begin{itemize}
+      \item Written exam; TCS34725 colour sensor
       \item UDP client and server, sensor data and statistics, ThingsBoard (optional)
+      \item Public presentation of the project (Project III)
     \end{itemize}
   \end{enumerate}
 \end{frame}
 
 \newcommand{\noclass}[3]{\textcolor{gray}{---} & \textcolor{gray}{#1} & \textcolor{gray}{#2} & \textcolor{gray}{\textit{No class: #3}} \\}
 \begin{frame}{Course Schedule (Wednesdays, 8:30--11:30)}
-  \footnotesize
-  \renewcommand{\arraystretch}{1.1}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.05}
   \begin{tabular}{@{}c c l >{\raggedright\arraybackslash}p{0.68\textwidth}@{}}
     \textbf{S.} & \textbf{Week} & \textbf{Date} & \textbf{Contents} \\ \hline
-    1  & 7  & 17 Feb & Course presentation. Lab 0: Ubuntu, terminal and git; your repository \\
-    2  & 8  & 24 Feb & Lab 1: Raspberry Pi OS, SSH and serial console, VS Code Remote-SSH, C/C++ and \texttt{make} \\
-    3  & 9  & 3 Mar  & Lab 1: the I2C bus; MPU-6000 accelerometer \\
-    4  & 10 & 10 Mar & Lab 1: TCS34725 colour sensor; git branches and collaboration \\
-    \noclass{11}{17 Mar}{Semana UPM-Conecta/ATHENS}
+    \multicolumn{4}{@{}l}{\textbf{Part 1: Raspberry Pi and sensors}} \\
+    1  & 7  & 17 Feb & Course presentation. Lab 0: Ubuntu, terminal, git, SSH keys; your repository and lab log \\
+    2  & 8  & 24 Feb & Lab 1: Raspberry Pi OS, serial console, VS Code Remote-SSH, C/C++. Git branches \\
+    3  & 9  & 3 Mar  & Lab 1: the I2C bus; MPU-6000 accelerometer (Project I) \\
+    \multicolumn{4}{@{}l}{\textbf{Part 2: Embedded Linux with Buildroot}} \\
+    4  & 10 & 10 Mar & Lab 2: Buildroot configuration in git, first build, SD card and boot \\
+    5  & 11 & 17 Mar & Lab 3: Ethernet, Wi-Fi, overlay, kernel configuration, traceability \\
     \noclass{12}{24 Mar}{Easter}
     \noclass{13}{31 Mar}{Tuesday timetable}
-    5  & 14 & 7 Apr  & Lab 2: embedded Linux; Buildroot configuration in git; first build \\
-    6  & 15 & 14 Apr & Lab 2: SD card, boot and serial console. Lab 3: Ethernet \\
-    7  & 16 & 21 Apr & Lab 3: Wi-Fi, root filesystem overlay, traceability of the image \\
-    8  & 17 & 28 Apr & Lab 4: cross-compiling and remote debugging (VS Code, \texttt{gdbserver}) \\
-    9  & 18 & 5 May  & Lab 5: package your application. Lab 6: kernel configuration \\
-    10 & 19 & 12 May & IoT application: UDP client and server, sensor data \\
-    11 & 20 & 19 May & IoT application: statistics; ThingsBoard (optional) \\
-    12 & 21 & 26 May & Project work and presentations \\
+    6  & 14 & 7 Apr  & Lab 4: cross-compiling and remote debugging (VS Code, \texttt{gdbserver}) \\
+    7  & 15 & 14 Apr & \textbf{Project work verification and student presentations} (Project II) \\
+    \multicolumn{4}{@{}l}{\textbf{Part 3: IoT application}} \\
+    8  & 16 & 21 Apr & \textbf{Written exam (45 min)}. Presentation of the IoT project \\
+    9  & 17 & 28 Apr & TCS34725 colour sensor: registers, integration time and gain \\
+    10 & 18 & 5 May  & IoT application: UDP client and server (hello world) \\
+    11 & 19 & 12 May & IoT application: sensor data over UDP; statistics every 10 s \\
+    12 & 20 & 19 May & IoT application: ThingsBoard/MQTT (optional); integration and tests \\
+    13 & 21 & 26 May & \textbf{Project evaluation: public presentations} (Project III) \\
   \end{tabular}
 
-  \vspace{2mm}
-  \textcolor{red}{Dates of the written exam and of the project presentations: to be confirmed.}
 \end{frame}
 
 \begin{frame}{Course assessment}
-    \centering
-    \includegraphics[scale=0.25]{trainingmaterials/presentation/assessment.png}
-    \begin{itemize}
-        \item Written exam (30\%)
-        \item Presentation of Project 2 (10\%)
-        \item Project 3 presentation and verification. Logbook and code (github/gitlab/etc) assessment (60\%). Repo contributions from the two members.
-        \item Any block assessment requires a minimum of 40 out of 100.
-        \item \textcolor{red}{Dates: to be confirmed.}
-    \end{itemize}
+  \centering\small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}l c c >{\raggedright\arraybackslash}p{0.42\textwidth} r@{}}
+    \textbf{Block} & \textbf{Session} & \textbf{Date} & \textbf{What is assessed} & \textbf{Weight} \\ \hline
+    Project II & 7 & 14 Apr & Project work verification and presentation (Buildroot system) & 10\% \\
+    Written exam & 8 & 21 Apr & Written exam, 45 minutes & 30\% \\
+    Project III & 13 & 26 May & Public presentation and verification of the IoT application.
+      Lab log and code in the repository & 60\% \\
+  \end{tabular}
+
+  \vspace{4mm}
+  \raggedright
+  \begin{itemize}
+    \item Any block assessment requires a minimum of 40 out of 100.
+    \item Repo contributions from the two members.
+  \end{itemize}
 \end{frame}
 
 % Resources Slide
@@ -165,6 +175,7 @@
     \begin{itemize}
       \item Ubuntu 24.04 LTS, Raspberry Pi OS, Buildroot 2025.02.20 LTS.
       \item Visual Studio Code, git and GitHub, PuTTY.
+      \item Sphinx: lab log, report and slides (as the course documentation).
     \end{itemize}
     \item \textbf{Documentation:}
     \begin{itemize}
@@ -211,7 +222,7 @@
 \begin{frame}{Course Rules}
 \begin{itemize}
     \item Attend lectures and labs, and read the documentation of each lab before the session.
-    \item \textbf{Lab log:} keep \texttt{LABLOG.md} in your repository up to date in every session
+    \item \textbf{Lab log:} keep \texttt{docs/lablog.rst} in your repository up to date in every session
       (what you did, what failed, how you fixed it). Commit and push at the end of each session.
     \item The use of mobile phones is prohibited for:
     \begin{itemize}
