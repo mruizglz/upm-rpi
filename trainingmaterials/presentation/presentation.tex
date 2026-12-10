@@ -112,27 +112,27 @@
   \end{enumerate}
 \end{frame}
 
-\newcommand{\noclass}[2]{\textcolor{gray}{---} & \textcolor{gray}{#1} & \textcolor{gray}{\textit{No class: #2}} \\}
+\newcommand{\noclass}[3]{\textcolor{gray}{---} & \textcolor{gray}{#1} & \textcolor{gray}{#2} & \textcolor{gray}{\textit{No class: #3}} \\}
 \begin{frame}{Course Schedule (Wednesdays, 8:30--11:30)}
   \footnotesize
   \renewcommand{\arraystretch}{1.1}
-  \begin{tabular}{@{}c l p{0.72\textwidth}@{}}
-    \textbf{S.} & \textbf{Date} & \textbf{Contents} \\ \hline
-    1  & 17 Feb & Course presentation. Lab 0: Ubuntu, terminal and git; your repository \\
-    2  & 24 Feb & Lab 1: Raspberry Pi OS, SSH and serial console, VS Code Remote-SSH, C/C++ and \texttt{make} \\
-    3  & 3 Mar  & Lab 1: the I2C bus; MPU-6000 accelerometer \\
-    4  & 10 Mar & Lab 1: TCS34725 colour sensor; git branches and collaboration \\
-    \noclass{17 Mar}{Semana UPM-Conecta/ATHENS}
-    \noclass{24 Mar}{Easter}
-    \noclass{31 Mar}{Tuesday timetable}
-    5  & 7 Apr  & Lab 2: embedded Linux; Buildroot configuration in git; first build \\
-    6  & 14 Apr & Lab 2: SD card, boot and serial console. Lab 3: Ethernet \\
-    7  & 21 Apr & Lab 3: Wi-Fi, root filesystem overlay, traceability of the image \\
-    8  & 28 Apr & Lab 4: cross-compiling and remote debugging (VS Code, \texttt{gdbserver}) \\
-    9  & 5 May  & Lab 5: package your application. Lab 6: kernel configuration \\
-    10 & 12 May & IoT application: UDP client and server, sensor data \\
-    11 & 19 May & IoT application: statistics; ThingsBoard (optional) \\
-    12 & 26 May & Project work and presentations \\
+  \begin{tabular}{@{}c c l >{\raggedright\arraybackslash}p{0.68\textwidth}@{}}
+    \textbf{S.} & \textbf{Week} & \textbf{Date} & \textbf{Contents} \\ \hline
+    1  & 7  & 17 Feb & Course presentation. Lab 0: Ubuntu, terminal and git; your repository \\
+    2  & 8  & 24 Feb & Lab 1: Raspberry Pi OS, SSH and serial console, VS Code Remote-SSH, C/C++ and \texttt{make} \\
+    3  & 9  & 3 Mar  & Lab 1: the I2C bus; MPU-6000 accelerometer \\
+    4  & 10 & 10 Mar & Lab 1: TCS34725 colour sensor; git branches and collaboration \\
+    \noclass{11}{17 Mar}{Semana UPM-Conecta/ATHENS}
+    \noclass{12}{24 Mar}{Easter}
+    \noclass{13}{31 Mar}{Tuesday timetable}
+    5  & 14 & 7 Apr  & Lab 2: embedded Linux; Buildroot configuration in git; first build \\
+    6  & 15 & 14 Apr & Lab 2: SD card, boot and serial console. Lab 3: Ethernet \\
+    7  & 16 & 21 Apr & Lab 3: Wi-Fi, root filesystem overlay, traceability of the image \\
+    8  & 17 & 28 Apr & Lab 4: cross-compiling and remote debugging (VS Code, \texttt{gdbserver}) \\
+    9  & 18 & 5 May  & Lab 5: package your application. Lab 6: kernel configuration \\
+    10 & 19 & 12 May & IoT application: UDP client and server, sensor data \\
+    11 & 20 & 19 May & IoT application: statistics; ThingsBoard (optional) \\
+    12 & 21 & 26 May & Project work and presentations \\
   \end{tabular}
 
   \vspace{2mm}
