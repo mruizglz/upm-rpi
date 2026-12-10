@@ -227,3 +227,44 @@ int main(void)
         \item Free allocated resources (close the file descriptor).
     \end{itemize}
 \end{frame}
+
+\begin{frame}[fragile]{Documenting and Checking the Code}
+    \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+    \small\textbf{Doxygen comments:} \texttt{/** ... */}
+    \begin{minted}[fontsize=\scriptsize, bgcolor=blue!5]{c}
+/**
+ * @file mpu6000.h
+ * @brief MPU-6000 access over I2C.
+ * @author First-name Last-name
+ */
+#define MPU_ADDR 0x68 /**< I2C address */
+
+/**
+ * @brief Reads the three axes.
+ * @param fd      File descriptor.
+ * @param[out] g  X, Y, Z in g.
+ * @return 0 on success, -1 on error.
+ */
+int mpu_read_accel(int fd, double g[3]);
+    \end{minted}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+    \footnotesize
+    \begin{itemize}
+        \item Every file starts with \texttt{@file}.
+        \item Building the HTML report also runs \textbf{Doxygen}: the report
+              links to the code documentation.
+        \item \textbf{cppcheck} (static analysis) finds bugs that the
+              compiler does not report.
+        \item GitHub Actions runs both on every push:
+              \textbf{Actions} $\rightarrow$ run $\rightarrow$ \textbf{Artifacts}.
+    \end{itemize}
+    \begin{minted}[fontsize=\tiny, bgcolor=blue!5]{text}
+sudo apt install doxygen cppcheck
+cppcheck --inline-suppr --enable=\
+  warning,style,performance,portability src
+    \end{minted}
+    \end{column}
+    \end{columns}
+\end{frame}
